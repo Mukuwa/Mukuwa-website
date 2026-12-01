@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukuwa — The Art of Braiding</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-word">MUKUWA</span>
+      </a>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#team">Team</a>
+        <a href="booking.html" class="nav-cta">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb hero-orb--gold"></div>
+      <div class="hero-orb hero-orb--purple"></div>
+      <div class="hero-grain"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="hero-eyebrow">Mukuwa · African Hair Braiding</span>
+      <h1 class="hero-title">
+        The art of braiding,<br />
+        <span class="accent">elevated.</span>
+      </h1>
+      <p class="hero-sub">
+        Labor-only pricing. Transparent totals. Master braiders.<br />
+        Choose your length, size, and hair type — see your price instantly.
+      </p>
+      <div class="hero-actions">
+        <a href="booking.html" class="btn btn--gold">Book Now</a>
+        <a href="#services" class="btn btn--ghost">View Pricing</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>6</strong><span>Lengths</span></div>
+        <div><strong>5</strong><span>Sizes</span></div>
+        <div><strong>10+</strong><span>Signatures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE GALLERY ============ -->
+  <section class="marquee-section" id="gallery">
+    <div class="marquee-head">
+      <span class="eyebrow">Portfolio & Studio</span>
+      <h2>Signature styles, in motion.</h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+      <div class="marquee-track" aria-hidden="true" id="marqueeTrackDup"></div>
+    </div>
+  </section>
+
+  <!-- ============ SIZE & LENGTH GUIDE ============ -->
+  <section class="guide container" id="guide">
+    <div class="guide-head">
+      <span class="eyebrow">Size & Length Guide</span>
+      <h2>Find your fit.</h2>
+      <p>Visual references to choose the size and length that match your look.</p>
+    </div>
+
+    <div class="guide-grid guide-grid--tall">
+      <article class="guide-card guide-card--wide">
+        <div class="placeholder placeholder--length">
+          <div class="length-scale">
+            <span>Neck</span><span>Shoulder</span><span>Bra Strap</span>
+            <span>Waist</span><span>Hip</span><span>Ankle</span>
+          </div>
+          <div class="length-line"></div>
+        </div>
+        <h3>Length Chart</h3>
+        <p>Neck to Ankle — six vertical references for your perfect drape.</p>
+      </article>
+
+      <article class="guide-card">
+        <div class="placeholder placeholder--head">
+          <div class="head-diagram"></div>
+          <span class="placeholder-label">Head Diagram</span>
+        </div>
+        <h3>Head Map</h3>
+        <p>Parting & tension zones for a flawless finish.</p>
+      </article>
+
+      <article class="guide-card guide-card--sizes">
+      <div class="size-guide" id="sizeGuide"></div>
+      <h3>Size Range</h3>
+      <p>Tap any head map to see parting detail up close.</p>
+    </article>
+    </div>
+  </section>
+
+  <!-- ============ MASTER PRICING GRID ============ -->
+  <section class="pricing container" id="services">
+    <div class="pricing-head">
+      <span class="eyebrow">Services & Pricing</span>
+      <h2>Master Pricing Grid</h2>
+      <p>Labor-only. Select a style, length, and size to see your exact price.</p>
+    </div>
+
+    <div class="pricing-controls card">
+      <div class="control-group">
+        <label for="styleSelect">Style</label>
+        <select id="styleSelect"></select>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Hair Type</span>
+        <div class="hair-options" id="hairOptions"></div>
+      </div>
+    </div>
+
+    <div class="pricing-summary card" id="summary">
+      <div class="summary-row"><span>Labor</span><span id="laborOut">—</span></div>
+      <div class="summary-row"><span>Hair</span><span id="hairOut">—</span></div>
+      <div class="summary-row summary-row--total"><span>Total</span><span id="totalOut">—</span></div>
+      <p class="summary-note" id="summaryNote">Select a cell in the grid to see your total.</p>
+      <a href="#" class="btn btn--gold btn--block disabled" id="bookBtn">Book this price</a>
+    </div>
+
+    <div class="grid-wrap card">
+      <div class="grid-scroll">
+        <table class="pricing-grid" id="pricingGrid">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="legend">
+        <span class="dot dot--labor"></span> Labor price
+        <span class="dot dot--total"></span> Total incl. hair type
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="team container" id="team">
+    <div class="team-head">
+      <span class="eyebrow">The Braiders</span>
+      <h2>Artists behind the braids.</h2>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-word">MUKUWA</span>
+        <p>African hair braiding, elevated.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#team">Team</a>
+        <a href="booking.html">Book</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  <figure class="lightbox-figure">
+    <img id="lightboxImg" src="" alt="" />
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+</body>
+</html>
