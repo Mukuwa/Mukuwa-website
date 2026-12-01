@@ -18,7 +18,7 @@
                   "packs": { "short": 10, "long": 12 } }
   },
   "sizeGuide": [
-    { "id": "jumbo", "label": "Jumbo", "image": "" },
+    { "id": "jumbo", "label": "Jumbo", "image": "images/jumbo.png" },
     { "id": "large", "label": "Large", "image": "images/large.png" },
     { "id": "medium", "label": "Medium", "image": "images/medium.png" },
     { "id": "small", "label": "Small", "image": "images/small.png" },
