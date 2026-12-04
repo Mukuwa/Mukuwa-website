@@ -14,7 +14,7 @@ async function init() {
   state.styleId = state.data.styles[0].id;
   state.hairId = state.data.hairOptions.own.id;
 
-  renderMarquee();
+  //renderMarquee();
   renderStyleSelect();
   renderHairOptions();
   renderGrid();
