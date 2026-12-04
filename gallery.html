@@ -1,11 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery — Mukuwa</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
 <body>
 
   <!-- HEADER -->
@@ -34,18 +26,16 @@
     </div>
   </section>
 
-   <!-- MARQUEE -->
-  <section class="marquee-section" style="padding-top: 20px;">
-    <div class="container" style="max-width: 100%; padding: 0;">
-      <div class="marquee">
-        <div class="marquee-track" id="marqueeTrack"></div>
-        <div class="marquee-track" aria-hidden="true" id="marqueeTrackDup"></div>
-      </div>
+  <!-- MARQUEE -->
+  <section class="marquee-section" style="padding: 40px 0;">
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+      <div class="marquee-track" aria-hidden="true" id="marqueeTrackDup"></div>
     </div>
   </section>
   
-  <!-- SIMPLE GRID (Optional, but looks good under the marquee) -->
-  <section class="container" style="padding: 60px 0 100px;">
+  <!-- SIMPLE GRID -->
+  <section class="container" style="padding: 20px 0 100px;">
     <div class="guide-grid" id="galleryGrid"></div>
   </section>
 
@@ -68,4 +58,3 @@
 
   <script src="gallery.js"></script>
 </body>
-</html>
