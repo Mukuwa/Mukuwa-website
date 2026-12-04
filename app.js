@@ -35,11 +35,13 @@ function tileHTML(item) {
       <span class="tile-caption">${item.caption}</span>
     </article>`;
 }
-function renderMarquee() {
+/*function renderMarquee() {
   const html = state.data.gallery.map(tileHTML).join('');
-  document.getElementById('marqueeTrack').innerHTML = html;
+ 
+   document.getElementById('marqueeTrack').innerHTML = html;
   document.getElementById('marqueeTrackDup').innerHTML = html;
-}
+
+} */
 
 /* ---------- PRICING: styles & hair ---------- */
 function renderStyleSelect() {
