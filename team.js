@@ -15,8 +15,7 @@ async function initTeam() {
       <div class="team-specialties" style="margin-bottom: 24px;">
         ${m.specialties.map((s) => `<span>${s}</span>`).join("")}
       </div>
-      <!-- We will wire this button up when we build the booking page! -->
-      <a href="booking.html?braider=${m.id}" class="btn btn--gold btn--block">Book with ${m.name}</a>
+     
     </article>
   `).join("");
 }
