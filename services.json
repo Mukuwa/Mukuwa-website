@@ -100,5 +100,31 @@
     { "id": "grace", "name": "Grace",  "role": "Senior Braider",       "specialties": ["Box Braids", "Cornrows"], "initials": "GR" },
     { "id": "fatou", "name": "Fatou",  "role": "Braiding Specialist",  "specialties": ["Knotless", "Cornrows"], "initials": "FA" },
     { "id": "nadia", "name": "Nadia",  "role": "Style Consultant",     "specialties": ["Consultations", "Color"], "initials": "NA" }
+  ],
+    "announcements": [
+    {
+      "id": "promo-1",
+      "title": "Holiday Special: 15% Off Knotless Braids",
+      "message": "Book your appointment before December 20th and receive 15% off any Medium or Large Knotless Braids. Bring a friend and you both get a free deep conditioning treatment!",
+      "date": "2024-12-01",
+      "isActive": true,
+      "isFeatured": true
+    },
+    {
+      "id": "notice-2",
+      "title": "New Master Braider Joining the Team",
+      "message": "We are thrilled to welcome Amina to the Mukuwa family! She specializes in micro-braids and passionate twists. Ask for her at your next visit.",
+      "date": "2024-11-15",
+      "isActive": true,
+      "isFeatured": false
+    },
+    {
+      "id": "notice-3",
+      "title": "Closed for Thanksgiving",
+      "message": "The salon will be closed on Thursday, November 23rd for the holiday. We will reopen Friday at 9 AM.",
+      "date": "2024-11-01",
+      "isActive": false,
+      "isFeatured": false
+    }
   ]
 }
