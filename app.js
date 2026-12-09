@@ -315,4 +315,29 @@ function wireLightbox() {
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
 }
+
+
+// Add this function to the bottom of app.js
+function renderAnnouncementBanner() {
+  // Check if user already dismissed the banner today
+  if (localStorage.getItem("mukuwaBannerDismissed") === "true") return;
+
+  const featured = state.data.announcements?.find(a => a.isActive && a.isFeatured);
+  if (!featured) return;
+
+  const banner = document.getElementById("announcementBanner");
+  document.getElementById("bannerTitle").textContent = featured.title;
+  document.getElementById("bannerMessage").textContent = `— ${featured.message}`;
+  
+  banner.style.display = "block";
+  // Small delay to allow CSS transition to work smoothly
+  setTimeout(() => banner.classList.add("visible"), 100);
+
+  document.getElementById("closeBanner").addEventListener("click", () => {
+    banner.classList.remove("visible");
+    setTimeout(() => { banner.style.display = "none"; }, 300);
+    // Remember that they dismissed it so it doesn't annoy them on every page load
+    localStorage.setItem("mukuwaBannerDismissed", "true");
+  });
+}
 init();
