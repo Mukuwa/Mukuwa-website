@@ -22,6 +22,8 @@ async function init() {
   renderTeam();
   renderSizeGuide(); // ← NEW
   wireLightbox(); // ← NEW
+
+  renderAnnouncementBanner();
 }
 
 /* ---------- MARQUEE ---------- */
