@@ -1,3 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Mukuwa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Extra safety for the marquee to prevent layout collapse */
+    .marquee { display: flex; overflow: hidden; user-select: none; gap: 20px; }
+    .marquee-track { flex-shrink: 0; display: flex; align-items: center; gap: 20px; min-width: 100%; }
+  </style>
+</head>
 <body>
 
   <!-- HEADER -->
@@ -12,6 +25,7 @@
         <a href="index.html#services">Services</a>
         <a href="gallery.html" class="active">Gallery</a>
         <a href="team.html">Team</a>
+        <a href="news.html">News</a>
         <a href="booking.html" class="nav-cta">Book</a>
       </nav>
     </div>
@@ -27,7 +41,7 @@
   </section>
 
   <!-- MARQUEE -->
-  <section class="marquee-section" style="padding: 40px 0;">
+  <section class="marquee-section" style="padding: 20px 0 60px;">
     <div class="marquee">
       <div class="marquee-track" id="marqueeTrack"></div>
       <div class="marquee-track" aria-hidden="true" id="marqueeTrackDup"></div>
@@ -35,8 +49,8 @@
   </section>
   
   <!-- SIMPLE GRID -->
-  <section class="container" style="padding: 20px 0 100px;">
-    <div class="guide-grid" id="galleryGrid"></div>
+  <section class="container" style="padding: 0 0 100px;">
+    <div class="guide-grid" id="galleryGrid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));"></div>
   </section>
 
   <!-- FOOTER -->
@@ -51,6 +65,7 @@
         <a href="index.html#services">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="team.html">Team</a>
+        <a href="news.html">News</a>
         <a href="booking.html">Book</a>
       </div>
     </div>
@@ -58,3 +73,4 @@
 
   <script src="gallery.js"></script>
 </body>
+</html>
