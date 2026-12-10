@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request an Appointment — Mukuwa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-word">MUKUWA</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="team.html">Team</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html" class="nav-cta active">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BOOKING HERO -->
+  <section class="hero" style="padding: 60px 0 40px; text-align: center;">
+    <div class="container">
+      <span class="hero-eyebrow">Appointments</span>
+      <h1 class="hero-title">Request Your Visit</h1>
+      <p class="hero-sub" style="margin: 0 auto;">Choose your date, time, and style. Our team will review your request and confirm via text message.</p>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="container" style="padding: 0 0 100px; max-width: 680px;">
+    
+    <!-- Success Message (Hidden by default) -->
+    <div id="successMessage" class="card" style="display: none; text-align: center; border-top: 4px solid var(--gold); padding: 40px 24px;">
+      <div style="font-size: 3rem; margin-bottom: 16px;">✨</div>
+      <h2 style="color: var(--purple-deep); margin-bottom: 12px;">Request Received!</h2>
+      <p style="color: var(--muted); margin-bottom: 24px;">Thank you! Your request has been sent to the salon. We will text you shortly to confirm your appointment time.</p>
+      <a href="index.html" class="btn btn--gold">Return Home</a>
+    </div>
+
+    <!-- Form -->
+    <form id="bookingForm" class="card" style="padding: 32px 24px;">
+      
+      <!-- Section 1: Contact Info -->
+      <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">1. Your Details</h3>
+      
+      <div class="form-group">
+        <label for="customerName">Full Name *</label>
+        <input type="text" id="customerName" required placeholder="Jane Doe" />
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number *</label>
+        <input type="tel" id="phoneNumber" required placeholder="(555) 000-0000" />
+      </div>
+
+      <!-- Section 2: Date & Time -->
+      <h3 style="margin-top: 40px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">2. Date & Time</h3>
+      
+      <div class="form-group">
+        <label for="appointmentDate">Preferred Date *</label>
+        <input type="date" id="appointmentDate" required />
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentTime">Preferred Time *</label>
+        <select id="appointmentTime" required>
+          <option value="" disabled selected>Select a time</option>
+          <option value="09:00">9:00 AM</option>
+          <option value="10:00">10:00 AM</option>
+          <option value="11:00">11:00 AM</option>
+          <option value="12:00">12:00 PM</option>
+          <option value="13:00">1:00 PM</option>
+          <option value="14:00">2:00 PM</option>
+          <option value="15:00">3:00 PM</option>
+          <option value="16:00">4:00 PM</option>
+          <option value="17:00">5:00 PM</option>
+          <option value="18:00">6:00 PM</option>
+        </select>
+      </div>
+
+      <!-- Section 3: Service Details -->
+      <h3 style="margin-top: 40px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">3. Service Details</h3>
+
+      <div class="form-group">
+        <label for="styleSelect">Style *</label>
+        <select id="styleSelect" required>
+          <option value="" disabled selected>Select a style</option>
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="lengthSelect">Length *</label>
+        <select id="lengthSelect" required>
+          <option value="" disabled selected>Select a length</option>
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+      <!-- Hair Options -->
+      <div class="form-group" style="margin-top: 24px;">
+        <label>Hair Options *</label>
+        
+        <label class="hair-option">
+          <input type="radio" name="hairOption" value="own" checked />
+          <div>
+            <strong>Bring My Own Hair</strong>
+            <span style="display: block; font-size: .85rem; color: var(--muted);">No extra fee.</span>
+          </div>
+        </label>
+
+        <label class="hair-option">
+          <input type="radio" name="hairOption" value="straight" />
+          <div>
+            <strong>Straight Braiding Hair</strong>
+            <span style="display: block; font-size: .85rem; color: var(--muted);">+ $25 flat fee.</span>
+          </div>
+        </label>
+
+        <label class="hair-option">
+          <input type="radio" name="hairOption" value="curly" />
+          <div>
+            <strong>Curly Hair</strong>
+            <span style="display: block; font-size: .85rem; color: var(--muted);">+ $10/pack (short) or $12/pack (long).</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn--gold btn--block" style="margin-top: 40px; padding: 18px; font-size: 1.1rem;">
+        Submit Request
+      </button>
+      <p style="text-align: center; font-size: .8rem; color: var(--muted); margin-top: 16px;">Payment is collected in person. This is a request, not a final booking.</p>
+
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-word">MUKUWA</span>
+        <p>African hair braiding, elevated.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="team.html">Team</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html">Book</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="calendar.js"></script>
+</body>
+</html>
