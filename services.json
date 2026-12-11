@@ -4,7 +4,7 @@
     "tagline": "The art of braiding, elevated.",
     "subTagline": "Labor-only pricing. Transparent totals. Master braiders.",
     "hours": "Mon–Sat · 9am–7pm",
-    "phone": "000-000-0000",
+    "phone": "(619) 577-6392",
     "instagram": "@mukuwa"
   },
 
@@ -96,12 +96,25 @@
   ],
 
   "team": [
-    { "id": "amina", "name": "Amina",  "role": "Master Braider",       "specialties": ["Knotless", "Twists"],  "initials": "AM" },
-    { "id": "grace", "name": "Grace",  "role": "Senior Braider",       "specialties": ["Box Braids", "Cornrows"], "initials": "GR" },
-    { "id": "fatou", "name": "Fatou",  "role": "Braiding Specialist",  "specialties": ["Knotless", "Cornrows"], "initials": "FA" },
-    { "id": "nadia", "name": "Nadia",  "role": "Style Consultant",     "specialties": ["Consultations", "Color"], "initials": "NA" }
+    { 
+      "id": "mercy", 
+      "name": "Mercy",  
+      "role": "Owner & Master Braider",       
+      "specialty": "Knotless & Boho",  
+      "bio": "With over 15 years of experience, Mercy is the heart of the salon. She specializes in flawless Knotless braids and custom styles.",
+      "image": "placeholder"
+    },
+    { 
+      "id": "sarah", 
+      "name": "Sarah",  
+      "role": "Senior Braider",       
+      "specialty": "Box Braids & Twists", 
+      "bio": "Sarah has the fastest hands in San Diego! She is known for her gentle touch and perfect box braid grid.",
+      "image": "placeholder"
+    }
   ],
-    "announcements": [
+
+  "announcements": [
     {
       "id": "promo-1",
       "title": "Holiday Special: 15% Off Knotless Braids",
