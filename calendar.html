@@ -162,6 +162,124 @@
     </div>
   </footer>
 
-  <script src="calendar.js"></script>
+  <script>
+    async function initBookingForm() {
+      const styleSelect = document.getElementById("styleSelect");
+      const lengthSelect = document.getElementById("lengthSelect");
+
+      // Clear the placeholder text
+      styleSelect.innerHTML = '<option value="" disabled selected>Select a style</option>';
+      lengthSelect.innerHTML = '<option value="" disabled selected>Select a length</option>';
+
+      try {
+        const res = await fetch("services.json");
+        if (!res.ok) throw new Error("Network response was not ok");
+        const data = await res.json();
+
+        // POPULATE STYLES
+        if (data.styles && Array.isArray(data.styles)) {
+          data.styles.forEach(style => {
+            const option = document.createElement("option");
+            option.value = style.id;
+            option.textContent = style.name;
+            styleSelect.appendChild(option);
+          });
+        } else {
+          console.warn("No 'styles' array found in services.json");
+        }
+
+        // POPULATE LENGTHS
+        if (data.lengths && Array.isArray(data.lengths)) {
+          data.lengths.forEach(length => {
+            const option = document.createElement("option");
+            option.value = length.toLowerCase().replace(/\s+/g, '-');
+            option.textContent = length;
+            lengthSelect.appendChild(option);
+          });
+        } else {
+          console.warn("No 'lengths' array found in services.json");
+        }
+
+      } catch (err) {
+        console.error("Error loading services.json:", err);
+        alert("Could not load styles from the server. Please check your connection.");
+      }
+
+      // Date Picker Logic (Prevent past dates)
+      const dateInput = document.getElementById("appointmentDate");
+      if (dateInput) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.min = today;
+      }
+
+      // Form Submit Logic
+      const form = document.getElementById("bookingForm");
+      const successMessage = document.getElementById("successMessage");
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      // REPLACE WITH YOUR GOOGLE APPS SCRIPT URL LATER
+      const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE"; 
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault(); 
+        
+        // Visual feedback
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = "Sending...";
+        submitBtn.disabled = true;
+
+        const formData = {
+          name: document.getElementById("customerName").value,
+          phone: document.getElementById("phoneNumber").value,
+          date: document.getElementById("appointmentDate").value,
+          time: document.getElementById("appointmentTime").value,
+          style: styleSelect.value,
+          length: lengthSelect.value,
+          hairOption: document.querySelector('input[name="hairOption"]:checked').value
+        };
+
+        console.log("Form Data:", formData); // For testing
+
+        // --- TEMPORARY BYPASS FOR TESTING ---
+        // If you haven't added the Google Script URL yet, this shows the success message
+        if (SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
+            form.style.display = "none";
+            successMessage.style.display = "block";
+            successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
+            return; 
+        }
+
+        // --- REAL SUBMISSION (Uncomment when you have your Google URL) ---
+        /*
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify(formData),
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+          });
+          const result = await response.json();
+          
+          if (result.result === "success") {
+            form.style.display = "none";
+            successMessage.style.display = "block";
+            successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            throw new Error("Failed");
+          }
+        } catch (error) {
+          alert("Error sending request. Please try again.");
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }
+        */
+      });
+    }
+
+    // Run the function
+    initBookingForm();
+  </script>
+</body>
+</html>
+  
 </body>
 </html>
