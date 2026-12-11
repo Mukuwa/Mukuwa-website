@@ -36,10 +36,23 @@ async function initBookingForm() {
   const form = document.getElementById("bookingForm");
   const successMessage = document.getElementById("successMessage");
 
-  form.addEventListener("submit", (e) => {
+   // 3. Handle Form Submission
+  const form = document.getElementById("bookingForm");
+  const successMessage = document.getElementById("successMessage");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // PASTE YOUR GOOGLE APPS SCRIPT URL HERE
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw6h1i5Nsh8bhuXI45UWdik4mKvUcw_8qG6NJH_9vNGpXbhyp20_KwxDf3anWb8LF9bA/exec"; 
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault(); // Stop page reload
 
-    // Gather data (In the next step, we will POST this to Google Sheets)
+    // Change button text to show loading
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
+    // Gather data
     const formData = {
       name: document.getElementById("customerName").value,
       phone: document.getElementById("phoneNumber").value,
@@ -50,14 +63,32 @@ async function initBookingForm() {
       hairOption: document.querySelector('input[name="hairOption"]:checked').value
     };
 
-    console.log("Booking Request Data:", formData);
+    try {
+      // Send data to Google Sheets
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(formData),
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8", // Google Scripts requires text/plain to avoid CORS issues
+        },
+      });
 
-    // Hide form, show success message
-    form.style.display = "none";
-    successMessage.style.display = "block";
-    
-    // Scroll to top of success message
-    successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
+      const result = await response.json();
+
+      if (result.result === "success") {
+        // Hide form, show success message
+        form.style.display = "none";
+        successMessage.style.display = "block";
+        successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        throw new Error("Failed to send");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Sorry, there was an error sending your request. Please try again or call the salon.");
+      submitBtn.textContent = originalBtnText;
+      submitBtn.disabled = false;
+    }
   });
 }
 
