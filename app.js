@@ -227,29 +227,33 @@ let sizeItems = [];
 let sizeIndex = 0;
 
 function renderSizeGuide() {
-  const wrap = document.getElementById('sizeGuide');
+  const wrap = document.getElementById("sizeGuide");
+  if (!wrap) return; // safety check in case the element is missing
+
   sizeItems = state.data.sizeGuide || [];
-  if (!sizeItems.length) return;
+  if (!sizeItems.length) {
+    console.warn("No sizeGuide data found in services.json");
+    return;
+  }
 
-  wrap.innerHTML = sizeItems
-    .map((item, i) => {
-      // Check if image exists, otherwise create a CSS placeholder
-      const innerContent = item.image
-        ? `<img src="${item.image}" alt="${item.label} head map" loading="lazy" />`
-        : `<div class="css-head-map jumbo-map"></div>`;
-
-      return `
+  wrap.innerHTML = sizeItems.map((item, i) => `
     <button class="size-thumb" data-index="${i}" aria-label="View ${item.label} head map">
-      ${innerContent}
+      <img src="${item.image}" alt="${item.label} head map" loading="lazy"
+           onerror="this.onerror=null; this.src=''; this.parentElement.classList.add('img-missing');" />
       <span class="size-label">${item.label}</span>
-    </button>`;
-    })
-    .join('');
+    </button>
+  `).join("");
 
-  wrap.querySelectorAll('.size-thumb').forEach((btn) => {
-    btn.addEventListener('click', () =>
-      openLightbox(Number(btn.dataset.index))
-    );
+  // If image fails to load, show a styled fallback instead of a broken icon
+  wrap.querySelectorAll(".img-missing").forEach(btn => {
+    btn.innerHTML = `
+      <div class="css-head-map jumbo-map"></div>
+      <span class="size-label">${btn.querySelector('.size-label')?.textContent || ''}</span>
+    `;
+  });
+
+  wrap.querySelectorAll(".size-thumb").forEach((btn) => {
+    btn.addEventListener("click", () => openLightbox(Number(btn.dataset.index)));
   });
 }
 
