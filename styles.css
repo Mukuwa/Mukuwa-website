@@ -964,3 +964,52 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* ============================================================
+   LENGTH CHART
+   ============================================================ */
+.placeholder--length {
+  height: 200px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.length-scale {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--purple);
+  position: relative;
+  z-index: 1;
+}
+
+.length-line {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  transform: translateY(-50%);
+}
+
+.length-line::before,
+.length-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.length-line::before { left: -5px; background: var(--purple); }
+.length-line::after  { right: -5px; background: var(--gold); }
