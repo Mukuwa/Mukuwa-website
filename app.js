@@ -20,12 +20,18 @@ async function init() {
   renderGrid();
   updateSummary();
   renderTeam();
-  renderSizeGuide(); // ← NEW
+  //renderSizeGuide(); // ← NEW
   wireLightbox(); // ← NEW
 
   renderAnnouncementBanner();
 }
-
+const sizeItems = [
+  { id: "jumbo", label: "Jumbo", image: "images/jumbo.png" },
+  { id: "large", label: "Large", image: "images/large.png" },
+  { id: "medium", label: "Medium", image: "images/medium.png" },
+  { id: "small", label: "Small", image: "images/small.png" },
+  { id: "extra-small", label: "Extra Small", image: "images/extra-small.png" }
+];
 /* ---------- MARQUEE ---------- */
 function tileHTML(item) {
   const isVideo = item.kind === 'video';
