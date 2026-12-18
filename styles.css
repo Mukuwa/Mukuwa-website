@@ -965,39 +965,38 @@
   }
 }
 /* ============================================================
-   LENGTH CHART
+   LENGTH CHART — CSS-drawn scale (admin-safe, no image dependency)
    ============================================================ */
+
+/* Anchor for the absolute line */
+.placeholder {
+  position: relative;
+}
+
 .placeholder--length {
+  position: relative;
   height: 200px;
   padding: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
+  background: linear-gradient(135deg, var(--purple-soft) 0%, var(--gold-soft) 100%);
+  border-radius: var(--radius);
+  border: 1px dashed rgba(75,31,107,.2);
+  overflow: hidden;
 }
 
-.length-scale {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--purple);
-  position: relative;
-  z-index: 1;
-}
-
+/* The gradient scale line */
 .length-line {
   position: absolute;
-  left: 24px;
-  right: 24px;
+  left: 28px;
+  right: 28px;
   top: 50%;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--purple), var(--gold));
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--purple) 0%, var(--gold) 100%);
   transform: translateY(-50%);
+  z-index: 1;
 }
 
 .length-line::before,
@@ -1006,10 +1005,40 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--white);
 }
 
-.length-line::before { left: -5px; background: var(--purple); }
-.length-line::after  { right: -5px; background: var(--gold); }
+.length-line::before { left: -6px; background: var(--purple); }
+.length-line::after  { right: -6px; background: var(--gold); }
+
+/* Labels sit above the line */
+.length-scale {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding-bottom: 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--purple);
+}
+
+.length-scale span {
+  flex: 1;
+  text-align: center;
+  background: var(--white);
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(75,31,107,.15);
+}
+
+
+
+
