@@ -964,77 +964,53 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-/* ============================================================
-   LENGTH CHART — labels above, gradient line clearly visible
-   ============================================================ */
-.placeholder {
+
+/*.placeholder {
   position: relative;
+}*/
+
+
+
+
+
+/* ============================================================
+   LENGTH CHART (image rendered by app.js)
+   ============================================================ */
+.guide-card--length {
+  display: flex;
+  flex-direction: column;
 }
 
-.placeholder--length {
-  position: relative;
-  height: 200px;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.length-chart-wrap {
+  width: 100%;
   background: linear-gradient(135deg, var(--purple-soft) 0%, var(--gold-soft) 100%);
   border-radius: var(--radius);
   border: 1px dashed rgba(75,31,107,.2);
   overflow: hidden;
+  margin-bottom: 4px;
 }
 
-/* Labels row */
-.length-scale {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
+.length-chart-btn {
+  display: block;
   width: 100%;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--purple);
-  transform: translateY(-22px); /* lifts labels above the line */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.length-scale span {
-  flex: 1;
-  text-align: center;
-  background: var(--white);
-  padding: 4px 2px;
-  border-radius: 6px;
-  border: 1px solid rgba(75,31,107,.15);
-  box-shadow: 0 2px 6px rgba(75,31,107,.08);
+.length-chart-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
 }
 
-/* Gradient line sits below labels */
-.length-line {
-  position: absolute;
-  left: 28px;
-  right: 28px;
-  top: 50%;
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--purple) 0%, var(--gold) 100%);
-  transform: translateY(-50%);
-  z-index: 1;
+.length-chart-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none; /* ensures the button, not the image, handles clicks */
 }
-
-.length-line::before,
-.length-line::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--white);
-}
-
-.length-line::before { left: -6px; background: var(--purple); }
-.length-line::after  { right: -6px; background: var(--gold); }
 
 
