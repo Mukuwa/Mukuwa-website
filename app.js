@@ -41,6 +41,7 @@ async function init() {
   if (document.getElementById("summary")) updateSummary();
   if (document.getElementById("teamGrid")) renderTeam();
   if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
+  if (document.getElementById("pricingGrid"))  renderLengthChart();
 }
 
 /* ---------- STYLES DROPDOWN ---------- */
@@ -218,6 +219,54 @@ function renderAnnouncementBanner() {
     setTimeout(() => { banner.style.display = "none"; }, 300);
     localStorage.setItem("mukuwaBannerDismissed", "true");
   });
+}
+
+/* ---------- LENGTH CHART ---------- */
+function renderLengthChart() {
+  const wrap = document.getElementById("lengthChartWrap");
+  if (!wrap) return;
+
+  const cfg = state.data.lengthChart;
+  if (!cfg || !cfg.image) {
+    // Graceful fallback: no image path in services.json
+    wrap.innerHTML = `<div class="length-chart-fallback" style="padding:24px;text-align:center;color:var(--muted);">Length Chart coming soon.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <button class="length-chart-btn" id="lengthChartBtn" aria-label="View Length Chart">
+      <img src="${cfg.image}" alt="${cfg.alt || 'Length Chart'}" loading="lazy"
+           onerror="this.parentElement.parentElement.innerHTML='<div style=&quot;padding:24px;text-align:center;color:var(--muted);&quot;>Length Chart image not found.</div>';" />
+    </button>`;
+
+  // Wire click → lightbox
+  const btn = document.getElementById("lengthChartBtn");
+  if (btn) {
+    btn.addEventListener("click", () => openChartLightbox(cfg.image, cfg.caption || "Length Chart"));
+  }
+}
+
+/* ---------- CHART LIGHTBOX ---------- */
+function openChartLightbox(src, caption) {
+  const lb = document.getElementById("lightbox");
+  const img = document.getElementById("lightboxImg");
+  const cap = document.getElementById("lightboxCaption");
+  if (!lb || !img || !cap) return;
+
+  img.src = src;
+  img.alt = caption;
+  img.style.display = "block";
+  cap.textContent = caption;
+
+  // Hide prev/next since this is a single image
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "none";
+  if (next) next.style.display = "none";
+
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
 }
 
 init();
