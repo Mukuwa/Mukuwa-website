@@ -37,11 +37,12 @@ async function init() {
 
   if (document.getElementById("styleSelect")) renderStyleSelect();
   if (document.getElementById("hairOptions")) renderHairOptions();
+    if (document.getElementById("LengthChart"))  renderLengthChart();
   if (document.getElementById("pricingGrid")) renderGrid();
   if (document.getElementById("summary")) updateSummary();
   if (document.getElementById("teamGrid")) renderTeam();
   if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
-  if (document.getElementById("pricingGrid"))  renderLengthChart();
+
 }
 
 /* ---------- STYLES DROPDOWN ---------- */
