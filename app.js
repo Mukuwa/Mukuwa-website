@@ -21,7 +21,7 @@ async function init() {
   updateSummary();
   renderTeam();
   //renderSizeGuide(); // ← NEW
-  wireLightbox(); // ← NEW
+ // wireLightbox(); // ← NEW
 
   renderAnnouncementBanner();
 }
@@ -263,7 +263,7 @@ function renderSizeGuide() {
   });
 }
 
-function openLightbox(index) {
+/*function openLightbox(index) {
   sizeIndex = index;
   updateLightboxContent();
   const lb = document.getElementById('lightbox');
@@ -327,7 +327,7 @@ function wireLightbox() {
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
 }
-
+*/
 
 // Add this function to the bottom of app.js
 function renderAnnouncementBanner() {
