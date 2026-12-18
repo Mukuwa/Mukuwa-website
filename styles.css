@@ -965,10 +965,8 @@
   }
 }
 /* ============================================================
-   LENGTH CHART — CSS-drawn scale (admin-safe, no image dependency)
+   LENGTH CHART — labels above, gradient line clearly visible
    ============================================================ */
-
-/* Anchor for the absolute line */
 .placeholder {
   position: relative;
 }
@@ -986,7 +984,32 @@
   overflow: hidden;
 }
 
-/* The gradient scale line */
+/* Labels row */
+.length-scale {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--purple);
+  transform: translateY(-22px); /* lifts labels above the line */
+}
+
+.length-scale span {
+  flex: 1;
+  text-align: center;
+  background: var(--white);
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(75,31,107,.15);
+  box-shadow: 0 2px 6px rgba(75,31,107,.08);
+}
+
+/* Gradient line sits below labels */
 .length-line {
   position: absolute;
   left: 28px;
@@ -1013,32 +1036,5 @@
 
 .length-line::before { left: -6px; background: var(--purple); }
 .length-line::after  { right: -6px; background: var(--gold); }
-
-/* Labels sit above the line */
-.length-scale {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  width: 100%;
-  padding-bottom: 18px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--purple);
-}
-
-.length-scale span {
-  flex: 1;
-  text-align: center;
-  background: var(--white);
-  padding: 4px 2px;
-  border-radius: 6px;
-  border: 1px solid rgba(75,31,107,.15);
-}
-
-
 
 
