@@ -9,6 +9,13 @@
   },
 
   "lengths": ["Neck", "Shoulder", "Bra Strap", "Waist", "Hip", "Ankle"],
+
+  "lengthChart": {
+  "image": "images/length-chart.png",
+  "alt": "Mukuwa Braiding Length Chart — Neck to Ankle",
+  "caption": "Length Chart — Neck to Ankle"
+},
+  
   "sizes":   ["Jumbo", "Large", "Medium", "Small", "Extra Small"],
 
   "hairOptions": {
