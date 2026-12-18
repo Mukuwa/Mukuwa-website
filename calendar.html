@@ -48,7 +48,7 @@
 
     <!-- Form -->
     <form id="bookingForm" class="card" style="padding: 32px 24px;">
-      
+      <input type="hidden" id="hiddenSize" name="size" value="" />
       <!-- Section 1: Contact Info -->
       <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">1. Your Details</h3>
       
@@ -198,10 +198,14 @@
           });
 
                   // --- PRE-FILL FROM HOMEPAGE SELECTION ---
+          
         const saved = sessionStorage.getItem("mukuwaSelection");
         if (saved) {
           try {
             const sel = JSON.parse(saved);
+
+            const hiddenSize = document.getElementById("hiddenSize");
+          if (hiddenSize && sel.size) hiddenSize.value = sel.size;
 
             // 1. Style dropdown
             if (sel.styleId) {
@@ -268,6 +272,7 @@
         submitBtn.disabled = true;
 
         const formData = {
+          size: document.getElementById("hiddenSize").value,
           name: document.getElementById("customerName").value,
           phone: document.getElementById("phoneNumber").value,
           date: document.getElementById("appointmentDate").value,
@@ -279,7 +284,7 @@
 
         console.log("Form Data:", formData); // For testing
 
-        // --- TEMPORARY BYPASS FOR TESTING ---
+       
         // If you haven't added the Google Script URL yet, this shows the success message
         if (SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
             form.style.display = "none";
