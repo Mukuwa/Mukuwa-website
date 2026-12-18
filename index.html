@@ -3,30 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mukuwa — The Art of Braiding </title>
+  <title>Mukuwa — The Art of Braiding</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ============ HEADER ============ -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="logo">
-        <span class="logo-mark">M</span>
-        <span class="logo-word">MUKUWA</span>
-      </a>
-           <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="index.html#services">Services</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="team.html">Team</a>
-        <a href="news.html">News</a>
-        <a href="calendar.html" class="nav-cta">Book</a>
-      </nav>
-    </div>
-  </header>
-
-    <!-- ANNOUNCEMENT BANNER -->
+  <!-- ============ ANNOUNCEMENT BANNER ============ -->
   <div id="announcementBanner" class="announcement-banner" style="display: none;">
     <div class="container banner-inner">
       <div class="banner-content">
@@ -39,6 +21,24 @@
       <button id="closeBanner" class="banner-close" aria-label="Dismiss announcement">×</button>
     </div>
   </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-word">MUKUWA</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="team.html">Team</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html" class="nav-cta">Book</a>
+      </nav>
+    </div>
+  </header>
 
   <!-- ============ HERO ============ -->
   <section class="hero">
@@ -68,19 +68,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ============ MARQUEE GALLERY ============ -->
-<!--  <section class="marquee-section" id="gallery">
-    <div class="marquee-head">
-      <span class="eyebrow">Portfolio & Studio</span>
-      <h2>Signature styles, in motion.</h2>
-    </div>
-    <div class="marquee">
-      <div class="marquee-track" id="marqueeTrack"></div>
-      <div class="marquee-track" aria-hidden="true" id="marqueeTrackDup"></div>
-    </div>
-  </section>
--->
 
   <!-- ============ SIZE & LENGTH GUIDE ============ -->
   <section class="guide container" id="guide">
@@ -160,7 +147,7 @@
       <div class="summary-row"><span>Hair</span><span id="hairOut">—</span></div>
       <div class="summary-row summary-row--total"><span>Total</span><span id="totalOut">—</span></div>
       <p class="summary-note" id="summaryNote">Select a cell in the grid to see your total.</p>
-      <a href="#" class="btn btn--gold btn--block disabled" id="bookBtn">Book this price</a>
+      <a href="calendar.html" class="btn btn--gold btn--block disabled" id="bookBtn">Book this price</a>
     </div>
 
     <div class="grid-wrap card">
@@ -177,7 +164,7 @@
     </div>
   </section>
 
-  <!-- ============ TEAM ============ -->
+  <!-- ============ TEAM PREVIEW ============ -->
   <section class="team container" id="team">
     <div class="team-head">
       <span class="eyebrow">The Braiders</span>
@@ -194,7 +181,7 @@
         <p>African hair braiding, elevated.</p>
       </div>
       <div class="footer-links">
-       <a href="index.html">Home</a>
+        <a href="index.html">Home</a>
         <a href="index.html#services">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="team.html">Team</a>
@@ -204,76 +191,76 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-  <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
-  <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
-  <figure class="lightbox-figure">
-    <img id="lightboxImg" src="" alt="" />
-    <figcaption id="lightboxCaption"></figcaption>
-  </figure>
-</div>
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
 
+  <!-- ============ SELF-CONTAINED LIGHTBOX SCRIPT ============ -->
   <script>
-  const lbImages = [
-    { label: "Jumbo",       src: "images/jumbo.png" },
-    { label: "Large",       src: "images/large.png" },
-    { label: "Medium",      src: "images/medium.png" },
-    { label: "Small",       src: "images/small.png" },
-    { label: "Extra Small", src: "images/extra-small.png" }
-  ];
-  let lbIndex = 0;
+    const lbImages = [
+      { label: "Jumbo",       src: "images/jumbo.png" },
+      { label: "Large",       src: "images/large.png" },
+      { label: "Medium",      src: "images/medium.png" },
+      { label: "Small",       src: "images/small.png" },
+      { label: "Extra Small", src: "images/extra-small.png" }
+    ];
+    let lbIndex = 0;
 
-  function openLightbox(i) {
-    lbIndex = i;
-    showLightboxImage();
-    const lb = document.getElementById("lightbox");
-    lb.classList.add("open");
-    lb.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    const lb = document.getElementById("lightbox");
-    lb.classList.remove("open");
-    lb.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  function showLightboxImage() {
-    const item = lbImages[lbIndex];
-    const img = document.getElementById("lightboxImg");
-    const cap = document.getElementById("lightboxCaption");
-    img.src = item.src;
-    img.alt = item.label + " head map";
-    img.style.display = "block";
-    cap.textContent = item.label;
-  }
-
-  function stepLightbox(dir) {
-    lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
-    showLightboxImage();
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("lightboxClose").onclick = closeLightbox;
-    document.getElementById("lightboxPrev").onclick = () => stepLightbox(-1);
-    document.getElementById("lightboxNext").onclick = () => stepLightbox(1);
-    document.getElementById("lightbox").addEventListener("click", (e) => {
-      if (e.target.id === "lightbox") closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
+    function openLightbox(i) {
+      lbIndex = i;
+      showLightboxImage();
       const lb = document.getElementById("lightbox");
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function showLightboxImage() {
+      const item = lbImages[lbIndex];
+      const img = document.getElementById("lightboxImg");
+      const cap = document.getElementById("lightboxCaption");
+      img.src = item.src;
+      img.alt = item.label + " head map";
+      img.style.display = "block";
+      cap.textContent = item.label;
+    }
+
+    function stepLightbox(dir) {
+      lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+      showLightboxImage();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("lightboxClose").onclick = closeLightbox;
+      document.getElementById("lightboxPrev").onclick = () => stepLightbox(-1);
+      document.getElementById("lightboxNext").onclick = () => stepLightbox(1);
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        const lb = document.getElementById("lightbox");
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      });
     });
-  });
-</script>
+  </script>
 
   <script src="app.js"></script>
-
 </body>
 </html>
