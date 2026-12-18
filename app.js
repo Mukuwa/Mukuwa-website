@@ -12,37 +12,26 @@ async function init() {
     const res = await fetch("services.json");
     if (!res.ok) throw new Error("services.json failed to load (" + res.status + ")");
     state.data = await res.json();
-    console.log("services.json loaded:", Object.keys(state.data));
   } catch (err) {
     console.error("Fatal: could not load services.json", err);
     return;
   }
 
-  // Guard: required arrays
-  if (!state.data.styles || !state.data.styles.length) {
-    console.error("No 'styles' array in services.json");
-    return;
-  }
-  if (!state.data.lengths || !state.data.lengths.length) {
-    console.error("No 'lengths' array in services.json");
-    return;
-  }
-  if (!state.data.sizes || !state.data.sizes.length) {
-    console.error("No 'sizes' array in services.json");
-    return;
-  }
+  if (!state.data.styles?.length) return console.error("No styles array");
+  if (!state.data.lengths?.length) return console.error("No lengths array");
+  if (!state.data.sizes?.length) return console.error("No sizes array");
 
   state.styleId = state.data.styles[0].id;
   state.hairId = state.data.hairOptions?.own?.id || "own";
 
   if (document.getElementById("styleSelect")) renderStyleSelect();
-  if (document.getElementById("LengthChart"))  renderLengthChart();
   if (document.getElementById("hairOptions")) renderHairOptions();
   if (document.getElementById("pricingGrid")) renderGrid();
   if (document.getElementById("summary")) updateSummary();
   if (document.getElementById("teamGrid")) renderTeam();
   if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
 
+  renderLengthChart(); // ← NEW: renders the length chart image from services.json
 }
 
 /* ---------- STYLES DROPDOWN ---------- */
