@@ -82,6 +82,7 @@
   </section>
 -->
   <!-- ============ SIZE & LENGTH GUIDE ============ -->
+  <!-- ============ SIZE & LENGTH GUIDE ============ -->
   <section class="guide container" id="guide">
     <div class="guide-head">
       <span class="eyebrow">Size & Length Guide</span>
@@ -89,49 +90,50 @@
       <p>Visual references to choose the size and length that match your look.</p>
     </div>
 
-    <div class="guide-grid guide-grid--tall">
-     <article class="guide-card guide-card--wide">
-  <div class="guide-image-container">
-    <img src="images/length-chart.png" alt="Mukuwa Length Chart Guide" class="guide-img" onclick="openLightbox(this.src)">
-  </div>
-  <h3>Length Chart</h3>
-  <p>Neck to Floor — visual references for your perfect drape.</p>
-</article>
+    <div class="guide-grid guide-grid--two">
+      
+      <!-- LENGTH CHART -->
+      <article class="guide-card">
+        <div class="placeholder placeholder--length">
+          <div class="length-scale">
+            <span>Neck</span><span>Shoulder</span><span>Bra Strap</span>
+            <span>Waist</span><span>Hip</span><span>Ankle</span>
+          </div>
+          <div class="length-line"></div>
+        </div>
+        <h3>Length Chart</h3>
+        <p>Neck to Ankle — six vertical references for your perfect drape.</p>
+      </article>
 
-  <article class="guide-card">
-  <div class="guide-image-container" onclick="openLightbox('images/head-map-guide.jpg')">
-    <img src="images/head-map.jpg" alt="Head Map and Parting Guide for all braid sizes" class="guide-img" style="object-fit: contain;">
-  </div>
-  <h3>Head Map</h3>
-  <p>Parting & tension zones for a flawless finish. Click to enlarge.</p>
-</article>
+      <!-- SIZE RANGE (5 head maps) -->
+      <article class="guide-card guide-card--sizes">
+        <div class="size-guide" id="sizeGuide">
+          <button class="size-thumb" onclick="openLightbox(0)" aria-label="View Jumbo head map">
+            <img src="images/jumbo.png" alt="Jumbo head map" />
+            <span class="size-label">Jumbo</span>
+          </button>
+          <button class="size-thumb" onclick="openLightbox(1)" aria-label="View Large head map">
+            <img src="images/large.png" alt="Large head map" />
+            <span class="size-label">Large</span>
+          </button>
+          <button class="size-thumb" onclick="openLightbox(2)" aria-label="View Medium head map">
+            <img src="images/medium.png" alt="Medium head map" />
+            <span class="size-label">Medium</span>
+          </button>
+          <button class="size-thumb" onclick="openLightbox(3)" aria-label="View Small head map">
+            <img src="images/small.png" alt="Small head map" />
+            <span class="size-label">Small</span>
+          </button>
+          <button class="size-thumb" onclick="openLightbox(4)" aria-label="View Extra Small head map">
+            <img src="images/extra-small.png" alt="Extra Small head map" />
+            <span class="size-label">Extra Small</span>
+          </button>
+        </div>
+        <h3>Size Range</h3>
+        <p>Tap any head map to see parting detail up close.</p>
+      </article>
 
-     <article class="guide-card guide-card--sizes">
-  <div class="size-guide" id="sizeGuide">
-    <button class="size-thumb" data-index="0" aria-label="View Jumbo head map" onclick="openLightbox(0)">
-      <img src="images/jumbo.png" alt="Jumbo head map" />
-      <span class="size-label">Jumbo</span>
-    </button>
-    <button class="size-thumb" data-index="1" aria-label="View Large head map" onclick="openLightbox(1)">
-      <img src="images/large.png" alt="Large head map" />
-      <span class="size-label">Large</span>
-    </button>
-    <button class="size-thumb" data-index="2" aria-label="View Medium head map" onclick="openLightbox(2)">
-      <img src="images/medium.png" alt="Medium head map" />
-      <span class="size-label">Medium</span>
-    </button>
-    <button class="size-thumb" data-index="3" aria-label="View Small head map" onclick="openLightbox(3)">
-      <img src="images/small.png" alt="Small head map" />
-      <span class="size-label">Small</span>
-    </button>
-    <button class="size-thumb" data-index="4" aria-label="View Extra Small head map" onclick="openLightbox(4)">
-      <img src="images/extra-small.png" alt="Extra Small head map" />
-      <span class="size-label">Extra Small</span>
-    </button>
-  </div>
-  <h3>Size Range</h3>
-  <p>Tap any head map to see parting detail up close.</p>
-</article>
+    </div>
   </section>
 
   <!-- ============ MASTER PRICING GRID ============ -->
