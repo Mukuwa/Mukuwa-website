@@ -36,8 +36,8 @@ async function init() {
   state.hairId = state.data.hairOptions?.own?.id || "own";
 
   if (document.getElementById("styleSelect")) renderStyleSelect();
+  if (document.getElementById("LengthChart"))  renderLengthChart();
   if (document.getElementById("hairOptions")) renderHairOptions();
-    if (document.getElementById("LengthChart"))  renderLengthChart();
   if (document.getElementById("pricingGrid")) renderGrid();
   if (document.getElementById("summary")) updateSummary();
   if (document.getElementById("teamGrid")) renderTeam();
