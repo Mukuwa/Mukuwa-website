@@ -196,6 +196,45 @@
             option.textContent = length;
             lengthSelect.appendChild(option);
           });
+
+                  // --- PRE-FILL FROM HOMEPAGE SELECTION ---
+        const saved = sessionStorage.getItem("mukuwaSelection");
+        if (saved) {
+          try {
+            const sel = JSON.parse(saved);
+
+            // 1. Style dropdown
+            if (sel.styleId) {
+              styleSelect.value = sel.styleId;
+            }
+
+            // 2. Length dropdown
+            if (sel.length) {
+              const lengthValue = sel.length.toLowerCase().replace(/\s+/g, '-');
+              lengthSelect.value = lengthValue;
+            }
+
+            // 3. Hair option radio
+            if (sel.hairId) {
+              const radio = document.querySelector(`input[name="hairOption"][value="${sel.hairId}"]`);
+              if (radio) radio.checked = true;
+            }
+
+            // 4. Optional: show a subtle "Your selection from pricing" summary banner
+            const summaryBanner = document.createElement("div");
+            summaryBanner.className = "prefill-banner";
+            summaryBanner.innerHTML = `
+              <span>✨ Pre-filled from your pricing selection:</span>
+              <strong>${sel.styleName || sel.styleId} · ${sel.size || ''} · ${sel.length || ''}</strong>
+            `;
+            // Insert at top of form (before "1. Your Details")
+            const form = document.getElementById("bookingForm");
+            form.insertBefore(summaryBanner, form.firstChild);
+          } catch (e) {
+            console.warn("Could not pre-fill selection:", e);
+          }
+        }
+          
         } else {
           console.warn("No 'lengths' array found in services.json");
         }
