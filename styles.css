@@ -936,3 +936,31 @@
   font-size: 0.95rem;
   margin-bottom: 2px;
 }
+/* ============================================================
+   2-COLUMN GUIDE LAYOUT (Length Chart + Size Range)
+   ============================================================ */
+.guide-grid--two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.guide-grid--two .guide-card--wide {
+  grid-column: span 1;
+}
+
+.guide-grid--two .size-guide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* Mobile: stack the two cards and use 2 columns for thumbnails */
+@media (max-width: 640px) {
+  .guide-grid--two {
+    grid-template-columns: 1fr;
+  }
+  .guide-grid--two .size-guide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
