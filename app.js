@@ -8,21 +8,16 @@ const state = {
 const money = (n) => `$${n.toLocaleString()}`;
 
 async function init() {
-  const res = await fetch('services.json');
+  const res = await fetch("services.json");
   state.data = await res.json();
-
   state.styleId = state.data.styles[0].id;
   state.hairId = state.data.hairOptions.own.id;
 
-  //renderMarquee();
   renderStyleSelect();
   renderHairOptions();
   renderGrid();
   updateSummary();
   renderTeam();
-  //renderSizeGuide(); // ← NEW
- // wireLightbox(); // ← NEW
-
   renderAnnouncementBanner();
 }
 const sizeItems = [
