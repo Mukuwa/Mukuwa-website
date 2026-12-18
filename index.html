@@ -213,6 +213,64 @@
   </figure>
 </div>
 
+  <script>
+  const lbImages = [
+    { label: "Jumbo",       src: "images/jumbo.png" },
+    { label: "Large",       src: "images/large.png" },
+    { label: "Medium",      src: "images/medium.png" },
+    { label: "Small",       src: "images/small.png" },
+    { label: "Extra Small", src: "images/extra-small.png" }
+  ];
+  let lbIndex = 0;
+
+  function openLightbox(i) {
+    lbIndex = i;
+    showLightboxImage();
+    const lb = document.getElementById("lightbox");
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("lightbox");
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function showLightboxImage() {
+    const item = lbImages[lbIndex];
+    const img = document.getElementById("lightboxImg");
+    const cap = document.getElementById("lightboxCaption");
+    img.src = item.src;
+    img.alt = item.label + " head map";
+    img.style.display = "block";
+    cap.textContent = item.label;
+  }
+
+  function stepLightbox(dir) {
+    lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+    showLightboxImage();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("lightboxClose").onclick = closeLightbox;
+    document.getElementById("lightboxPrev").onclick = () => stepLightbox(-1);
+    document.getElementById("lightboxNext").onclick = () => stepLightbox(1);
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+  });
+</script>
+
   <script src="app.js"></script>
 
 </body>
