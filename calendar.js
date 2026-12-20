@@ -3,7 +3,7 @@
    ============================================================ */
 
 const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
-const TURNSTILE_SITE_KEY = "YOUR_TURNSTILE_SITE_KEY"; // matches the data-sitekey in HTML
+const TURNSTILE_SITE_KEY = "0x4AAAAAAG5JRVRAhV_zwA2B"; // matches the data-sitekey in HTML
 
 const state = {
   selectedDate: null,
