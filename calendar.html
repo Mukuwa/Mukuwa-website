@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Request an Appointment — Mukuwa</title>
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Cloudflare Turnstile script -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -26,95 +29,116 @@
     </div>
   </header>
 
-  <!-- BOOKING HERO -->
+  <!-- HERO -->
   <section class="hero" style="padding: 60px 0 40px; text-align: center;">
     <div class="container">
       <span class="hero-eyebrow">Appointments</span>
       <h1 class="hero-title">Request Your Visit</h1>
-      <p class="hero-sub" style="margin: 0 auto;">Choose your date, time, and style. Our team will review your request and confirm via text message.</p>
+      <p class="hero-sub" style="margin: 0 auto;">
+        Choose your date, time, and style. Our team will review and confirm by text.
+      </p>
     </div>
   </section>
 
-  <!-- BOOKING FORM -->
+  <!-- FORM SECTION -->
   <section class="container" style="padding: 0 0 100px; max-width: 680px;">
-    
-    <!-- Success Message (Hidden by default) -->
-    <div id="successMessage" class="card" style="display: none; text-align: center; border-top: 4px solid var(--gold); padding: 40px 24px;">
-      <div style="font-size: 3rem; margin-bottom: 16px;">✨</div>
-      <h2 style="color: var(--purple-deep); margin-bottom: 12px;">Request Received!</h2>
-      <p style="color: var(--muted); margin-bottom: 24px;">Thank you! Your request has been sent to the salon. We will text you shortly to confirm your appointment time.</p>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="successMessage" class="card" style="display:none; text-align:center; border-top:4px solid var(--gold); padding:40px 24px;">
+      <div style="font-size:3rem; margin-bottom:16px;">✨</div>
+      <h2 style="color: var(--purple-deep); margin-bottom:12px;">Request Received!</h2>
+      <p id="successDetail" style="color: var(--muted); margin-bottom:24px;">
+        Thank you! Your request has been sent to the salon. We will text you shortly.
+      </p>
       <a href="index.html" class="btn btn--gold">Return Home</a>
     </div>
 
-    <!-- Form -->
-    <form id="bookingForm" class="card" style="padding: 32px 24px;">
-      <input type="hidden" id="hiddenSize" name="size" value="" />
-      <!-- Section 1: Contact Info -->
-      <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">1. Your Details</h3>
-      
+    <!-- FORM -->
+    <form id="bookingForm" class="card" novalidate style="padding: 32px 24px;">
+
+      <!-- 1. DETAILS -->
+      <h3 style="margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:12px;">1. Your Details</h3>
+
       <div class="form-group">
         <label for="customerName">Full Name *</label>
-        <input type="text" id="customerName" required placeholder="Jane Doe" />
+        <input type="text" id="customerName" required placeholder="Jane Doe" autocomplete="name" />
+        <span class="field-error" id="errName"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="customerEmail">Email *</label>
+        <input type="email" id="customerEmail" required placeholder="jane@email.com" autocomplete="email" />
+        <span class="field-error" id="errEmail"></span>
       </div>
 
       <div class="form-group">
         <label for="phoneNumber">Phone Number *</label>
-        <input type="tel" id="phoneNumber" required placeholder="(555) 000-0000" />
+        <input type="tel" id="phoneNumber" required placeholder="(555) 000-0000" autocomplete="tel" />
+        <span class="field-error" id="errPhone"></span>
       </div>
 
-      <!-- Section 2: Date & Time -->
-      <h3 style="margin-top: 40px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">2. Date & Time</h3>
-      
+      <!-- 2. DATE & TIME -->
+      <h3 style="margin-top:40px; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:12px;">2. Date &amp; Time</h3>
+
+      <!-- Custom Calendar -->
       <div class="form-group">
-        <label for="appointmentDate">Preferred Date *</label>
-        <input type="date" id="appointmentDate" required />
+        <label>Preferred Date *</label>
+        <div class="custom-calendar" id="customCalendar">
+          <div class="cal-header">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button>
+            <span class="cal-month" id="calMonth"></span>
+            <button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-grid cal-days" id="calDays">
+            <span class="cal-dow">Sun</span>
+            <span class="cal-dow">Mon</span>
+            <span class="cal-dow">Tue</span>
+            <span class="cal-dow">Wed</span>
+            <span class="cal-dow">Thu</span>
+            <span class="cal-dow">Fri</span>
+            <span class="cal-dow">Sat</span>
+          </div>
+          <div class="cal-grid cal-dates" id="calDates"></div>
+          <input type="hidden" id="appointmentDate" name="date" />
+          <span class="field-error" id="errDate"></span>
+        </div>
       </div>
 
       <div class="form-group">
         <label for="appointmentTime">Preferred Time *</label>
         <select id="appointmentTime" required>
           <option value="" disabled selected>Select a time</option>
-          <option value="09:00">9:00 AM</option>
-          <option value="10:00">10:00 AM</option>
-          <option value="11:00">11:00 AM</option>
-          <option value="12:00">12:00 PM</option>
-          <option value="13:00">1:00 PM</option>
-          <option value="14:00">2:00 PM</option>
-          <option value="15:00">3:00 PM</option>
-          <option value="16:00">4:00 PM</option>
-          <option value="17:00">5:00 PM</option>
-          <option value="18:00">6:00 PM</option>
         </select>
+        <span class="field-error" id="errTime"></span>
       </div>
 
-      <!-- Section 3: Service Details -->
-      <h3 style="margin-top: 40px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">3. Service Details</h3>
+      <!-- 3. SERVICE -->
+      <h3 style="margin-top:40px; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:12px;">3. Service Details</h3>
 
       <div class="form-group">
         <label for="styleSelect">Style *</label>
         <select id="styleSelect" required>
           <option value="" disabled selected>Select a style</option>
-          <!-- Populated by JS -->
         </select>
+        <span class="field-error" id="errStyle"></span>
       </div>
 
       <div class="form-group">
         <label for="lengthSelect">Length *</label>
         <select id="lengthSelect" required>
           <option value="" disabled selected>Select a length</option>
-          <!-- Populated by JS -->
         </select>
+        <span class="field-error" id="errLength"></span>
       </div>
 
-      <!-- Hair Options -->
-      <div class="form-group" style="margin-top: 24px;">
+      <div class="form-group">
         <label>Hair Options *</label>
-        
+
         <label class="hair-option">
           <input type="radio" name="hairOption" value="own" checked />
           <div>
             <strong>Bring My Own Hair</strong>
-            <span style="display: block; font-size: .85rem; color: var(--muted);">No extra fee.</span>
+            <span style="display:block; font-size:.85rem; color:var(--muted);">No extra fee.</span>
           </div>
         </label>
 
@@ -122,7 +146,7 @@
           <input type="radio" name="hairOption" value="straight" />
           <div>
             <strong>Straight Braiding Hair</strong>
-            <span style="display: block; font-size: .85rem; color: var(--muted);">+ $25 flat fee.</span>
+            <span style="display:block; font-size:.85rem; color:var(--muted);">+ $25 flat fee.</span>
           </div>
         </label>
 
@@ -130,16 +154,23 @@
           <input type="radio" name="hairOption" value="curly" />
           <div>
             <strong>Curly Hair</strong>
-            <span style="display: block; font-size: .85rem; color: var(--muted);">+ $10/pack (short) or $12/pack (long).</span>
+            <span style="display:block; font-size:.85rem; color:var(--muted);">+ $10/pack (short) or $12/pack (long).</span>
           </div>
         </label>
       </div>
 
-      <!-- Submit Button -->
-      <button type="submit" class="btn btn--gold btn--block" style="margin-top: 40px; padding: 18px; font-size: 1.1rem;">
+      <!-- Turnstile -->
+      <div class="form-group" style="margin-top:24px;">
+        <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="light"></div>
+        <span class="field-error" id="errTurnstile"></span>
+      </div>
+
+      <button type="submit" class="btn btn--gold btn--block" id="submitBtn" style="margin-top:32px; padding:18px; font-size:1.1rem;">
         Submit Request
       </button>
-      <p style="text-align: center; font-size: .8rem; color: var(--muted); margin-top: 16px;">Payment is collected in person. This is a request, not a final booking.</p>
+      <p style="text-align:center; font-size:.8rem; color:var(--muted); margin-top:16px;">
+        Payment is collected in person. This is a request, not a final booking.
+      </p>
 
     </form>
   </section>
@@ -162,168 +193,292 @@
     </div>
   </footer>
 
+  <!-- INLINE SCRIPT -->
   <script>
-    async function initBookingForm() {
-      const styleSelect = document.getElementById("styleSelect");
-      const lengthSelect = document.getElementById("lengthSelect");
+    (function () {
+      const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE"; // replace with deployed Apps Script URL
+      const state = { selectedDate: null, currentMonth: null };
 
-      // Clear the placeholder text
-      styleSelect.innerHTML = '<option value="" disabled selected>Select a style</option>';
-      lengthSelect.innerHTML = '<option value="" disabled selected>Select a length</option>';
+      const dateInput = document.getElementById("appointmentDate");
+      const dateError = document.getElementById("errDate");
+      const calDates = document.getElementById("calDates");
+      const calMonth = document.getElementById("calMonth");
+      const timeSelect = document.getElementById("appointmentTime");
 
-      try {
-        const res = await fetch("services.json");
-        if (!res.ok) throw new Error("Network response was not ok");
-        const data = await res.json();
-
-        // POPULATE STYLES
-        if (data.styles && Array.isArray(data.styles)) {
-          data.styles.forEach(style => {
-            const option = document.createElement("option");
-            option.value = style.id;
-            option.textContent = style.name;
-            styleSelect.appendChild(option);
-          });
-        } else {
-          console.warn("No 'styles' array found in services.json");
-        }
-
-        // POPULATE LENGTHS
-        if (data.lengths && Array.isArray(data.lengths)) {
-          data.lengths.forEach(length => {
-            const option = document.createElement("option");
-            option.value = length.toLowerCase().replace(/\s+/g, '-');
-            option.textContent = length;
-            lengthSelect.appendChild(option);
-          });
-
-                  // --- PRE-FILL FROM HOMEPAGE SELECTION ---
-          
-        const saved = sessionStorage.getItem("mukuwaSelection");
-        if (saved) {
-          try {
-            const sel = JSON.parse(saved);
-
-            const hiddenSize = document.getElementById("hiddenSize");
-          if (hiddenSize && sel.size) hiddenSize.value = sel.size;
-
-            // 1. Style dropdown
-            if (sel.styleId) {
-              styleSelect.value = sel.styleId;
-            }
-
-            // 2. Length dropdown
-            if (sel.length) {
-              const lengthValue = sel.length.toLowerCase().replace(/\s+/g, '-');
-              lengthSelect.value = lengthValue;
-            }
-
-            // 3. Hair option radio
-            if (sel.hairId) {
-              const radio = document.querySelector(`input[name="hairOption"][value="${sel.hairId}"]`);
-              if (radio) radio.checked = true;
-            }
-
-            // 4. Optional: show a subtle "Your selection from pricing" summary banner
-            const summaryBanner = document.createElement("div");
-            summaryBanner.className = "prefill-banner";
-            summaryBanner.innerHTML = `
-              <span>✨ Pre-filled from your pricing selection:</span>
-              <strong>${sel.styleName || sel.styleId} · ${sel.size || ''} · ${sel.length || ''}</strong>
-            `;
-            // Insert at top of form (before "1. Your Details")
-            const form = document.getElementById("bookingForm");
-            form.insertBefore(summaryBanner, form.firstChild);
-          } catch (e) {
-            console.warn("Could not pre-fill selection:", e);
+      /* ---------- Populate Time Slots (08:00–22:00, 30 min) ---------- */
+      function populateTimes() {
+        timeSelect.innerHTML = '<option value="" disabled selected>Select a time</option>';
+        for (let h = 8; h <= 22; h++) {
+          for (const m of ["00", "30"]) {
+            if (h === 22 && m === "30") continue;
+            const value = `${String(h).padStart(2, "0")}:${m}`;
+            const hour12 = ((h + 11) % 12) + 1;
+            const ampm = h >= 12 ? "PM" : "AM";
+            const opt = document.createElement("option");
+            opt.value = value;
+            opt.textContent = `${hour12}:${m} ${ampm}`;
+            timeSelect.appendChild(opt);
           }
         }
-          
-        } else {
-          console.warn("No 'lengths' array found in services.json");
+      }
+      populateTimes();
+
+      /* ---------- Custom Calendar ---------- */
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      state.currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+      function isSameDay(a, b) {
+        return a.getFullYear() === b.getFullYear() &&
+               a.getMonth() === b.getMonth() &&
+               a.getDate() === b.getDate();
+      }
+
+      function renderCalendar() {
+        const year = state.currentMonth.getFullYear();
+        const month = state.currentMonth.getMonth();
+
+        calMonth.textContent = state.currentMonth.toLocaleDateString("en-US", {
+          month: "long", year: "numeric"
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        calDates.innerHTML = "";
+
+        // blank cells
+        for (let i = 0; i < firstDay; i++) {
+          const blank = document.createElement("span");
+          blank.className = "cal-blank";
+          calDates.appendChild(blank);
         }
 
-      } catch (err) {
-        console.error("Error loading services.json:", err);
-        alert("Could not load styles from the server. Please check your connection.");
+        // day cells
+        for (let d = 1; d <= daysInMonth; d++) {
+          const date = new Date(year, month, d);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day";
+          btn.textContent = d;
+
+          const isPast = date < today;
+          const isSaturday = date.getDay() === 6; // closed
+          const isSelected = state.selectedDate && isSameDay(date, state.selectedDate);
+
+          if (isPast || isSaturday) {
+            btn.disabled = true;
+            btn.classList.add("cal-day--disabled");
+          } else {
+            btn.classList.add("cal-day--available");
+          }
+
+          if (isSelected) btn.classList.add("cal-day--selected");
+
+          if (!isPast && !isSaturday) {
+            btn.addEventListener("click", () => {
+              state.selectedDate = date;
+              dateInput.value = date.toISOString().split("T")[0];
+              dateError.textContent = "";
+              renderCalendar();
+            });
+          }
+
+          calDates.appendChild(btn);
+        }
       }
 
-      // Date Picker Logic (Prevent past dates)
-      const dateInput = document.getElementById("appointmentDate");
-      if (dateInput) {
-        const today = new Date().toISOString().split("T")[0];
-        dateInput.min = today;
+      document.getElementById("calPrev").addEventListener("click", () => {
+        state.currentMonth = new Date(
+          state.currentMonth.getFullYear(),
+          state.currentMonth.getMonth() - 1,
+          1
+        );
+        renderCalendar();
+      });
+
+      document.getElementById("calNext").addEventListener("click", () => {
+        state.currentMonth = new Date(
+          state.currentMonth.getFullYear(),
+          state.currentMonth.getMonth() + 1,
+          1
+        );
+        renderCalendar();
+      });
+
+      renderCalendar();
+
+      /* ---------- Populate Services + Prefill ---------- */
+      async function loadServices() {
+        try {
+          const res = await fetch("services.json");
+          if (!res.ok) throw new Error("Failed to fetch services");
+          const data = await res.json();
+
+          const styleSelect = document.getElementById("styleSelect");
+          const lengthSelect = document.getElementById("lengthSelect");
+
+          styleSelect.innerHTML = '<option value="" disabled selected>Select a style</option>';
+          data.styles.forEach(s => {
+            const opt = document.createElement("option");
+            opt.value = s.id;
+            opt.textContent = s.name;
+            styleSelect.appendChild(opt);
+          });
+
+          lengthSelect.innerHTML = '<option value="" disabled selected>Select a length</option>';
+          data.lengths.forEach(l => {
+            const opt = document.createElement("option");
+            opt.value = l.toLowerCase().replace(/\s+/g, "-");
+            opt.textContent = l;
+            lengthSelect.appendChild(opt);
+          });
+
+          // Prefill from sessionStorage
+          const saved = sessionStorage.getItem("mukuwaSelection");
+          if (saved) {
+            try {
+              const sel = JSON.parse(saved);
+              if (sel.styleId) styleSelect.value = sel.styleId;
+              if (sel.length) lengthSelect.value = sel.length.toLowerCase().replace(/\s+/g, "-");
+              if (sel.hairId) {
+                const radio = document.querySelector(`input[name="hairOption"][value="${sel.hairId}"]`);
+                if (radio) radio.checked = true;
+              }
+
+              const form = document.getElementById("bookingForm");
+              const banner = document.createElement("div");
+              banner.className = "prefill-banner";
+              banner.innerHTML = `
+                <span>✨ Pre-filled from your selection:</span>
+                <strong>${sel.styleName} · ${sel.size} · ${sel.length}${sel.total ? ` — Estimated $${sel.total}` : ""}</strong>
+                <small style="opacity:.8;">(Final price confirmed in person)</small>
+              `;
+              form.insertBefore(banner, form.firstChild);
+            } catch (e) { console.warn("Prefill error", e); }
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Could not load services. Please refresh the page.");
+        }
+      }
+      loadServices();
+
+      /* ---------- Validation helpers ---------- */
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+      function normalizePhone(phone) {
+        return phone.replace(/\D/g, "");
       }
 
-      // Form Submit Logic
+      function validateForm() {
+        let valid = true;
+
+        const name = document.getElementById("customerName").value.trim();
+        const email = document.getElementById("customerEmail").value.trim();
+        const phone = document.getElementById("phoneNumber").value.trim();
+        const date = dateInput.value;
+        const time = timeSelect.value;
+        const style = document.getElementById("styleSelect").value;
+        const length = document.getElementById("lengthSelect").value;
+        const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
+
+        document.querySelectorAll(".field-error").forEach(el => el.textContent = "");
+
+        if (!name) {
+          document.getElementById("errName").textContent = "Please enter your name.";
+          valid = false;
+        }
+        if (!email || !isValidEmail(email)) {
+          document.getElementById("errEmail").textContent = "Enter a valid email address.";
+          valid = false;
+        }
+        if (!phone || normalizePhone(phone).length < 7) {
+          document.getElementById("errPhone").textContent = "Enter a valid phone number.";
+          valid = false;
+        }
+        if (!date) {
+          dateError.textContent = "Please select a date.";
+          valid = false;
+        }
+        if (!time) {
+          document.getElementById("errTime").textContent = "Please select a time.";
+          valid = false;
+        }
+        if (!style) {
+          document.getElementById("errStyle").textContent = "Please choose a style.";
+          valid = false;
+        }
+        if (!length) {
+          document.getElementById("errLength").textContent = "Please choose a length.";
+          valid = false;
+        }
+        if (!turnstileToken) {
+          document.getElementById("errTurnstile").textContent = "Please complete the verification.";
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      /* ---------- Submit ---------- */
       const form = document.getElementById("bookingForm");
       const successMessage = document.getElementById("successMessage");
-      const submitBtn = form.querySelector('button[type="submit"]');
-
-      // REPLACE WITH YOUR GOOGLE APPS SCRIPT URL LATER
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw6h1i5Nsh8bhuXI45UWdik4mKvUcw_8qG6NJH_9vNGpXbhyp20_KwxDf3anWb8LF9bA/exec"; 
+      const submitBtn = document.getElementById("submitBtn");
 
       form.addEventListener("submit", async (e) => {
-        e.preventDefault(); 
-        
-        // Visual feedback
+        e.preventDefault();
+
+        if (!validateForm()) return;
+
         const originalText = submitBtn.textContent;
         submitBtn.textContent = "Sending...";
         submitBtn.disabled = true;
 
-        const formData = {
-          size: document.getElementById("hiddenSize").value,
-          name: document.getElementById("customerName").value,
-          phone: document.getElementById("phoneNumber").value,
-          date: document.getElementById("appointmentDate").value,
-          time: document.getElementById("appointmentTime").value,
-          style: styleSelect.value,
-          length: lengthSelect.value,
-          hairOption: document.querySelector('input[name="hairOption"]:checked').value
+        const payload = {
+          name: document.getElementById("customerName").value.trim(),
+          email: document.getElementById("customerEmail").value.trim(),
+          phone: document.getElementById("phoneNumber").value.trim(),
+          date: dateInput.value,
+          time: timeSelect.value,
+          style: document.getElementById("styleSelect").value,
+          length: document.getElementById("lengthSelect").value,
+          hairOption: document.querySelector('input[name="hairOption"]:checked').value,
+          turnstileToken: document.querySelector('[name="cf-turnstile-response"]')?.value || ""
         };
 
-        console.log("Form Data:", formData); // For testing
-
-       
-        // If you haven't added the Google Script URL yet, this shows the success message
-        if (SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
-            form.style.display = "none";
-            successMessage.style.display = "block";
-            successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
-            return; 
-        }
-
-        // --- REAL SUBMISSION (Uncomment when you have your Google URL) ---
-        
         try {
           const response = await fetch(SCRIPT_URL, {
             method: "POST",
-            body: JSON.stringify(formData),
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            headers: { "Content-Type": "text/plain;charset=utf-8" }
           });
           const result = await response.json();
-          
+
           if (result.result === "success") {
             form.style.display = "none";
             successMessage.style.display = "block";
+            document.getElementById("successDetail").textContent =
+              "Thank you! Your request has been sent to the salon. We will text you shortly to confirm.";
             successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
           } else {
-            throw new Error("Failed");
+            // Show server message (e.g. duplicate)
+            const msg = result.message || "There was a problem submitting your request.";
+            document.getElementById("errPhone").textContent = msg;
+            alert(msg);
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
           }
-        } catch (error) {
-          alert("Error sending request. Please try again.");
+        } catch (err) {
+          console.error(err);
+          alert("Network error. Please try again.");
           submitBtn.textContent = originalText;
           submitBtn.disabled = false;
         }
-        
       });
-    }
-
-    // Run the function
-    initBookingForm();
+    })();
   </script>
-</body>
-</html>
-  
 </body>
 </html>
