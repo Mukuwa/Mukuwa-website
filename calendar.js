@@ -2,7 +2,7 @@
    MUKUWA BOOKING — calendar.js
    ============================================================ */
 
-const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw6h1i5Nsh8bhuXI45UWdik4mKvUcw_8qG6NJH_9vNGpXbhyp20_KwxDf3anWb8LF9bA/exec";
 const TURNSTILE_SITE_KEY = "0x4AAAAAAG5JRVRAhV_zwA2B"; // matches the data-sitekey in HTML
 
 const state = {
