@@ -1104,4 +1104,105 @@
   margin-top: 4px;
   min-height: 1em;
 }
+/* ============================================================
+   SALON QUEUE SCREEN (responsive: TV / tablet / phone)
+   ============================================================ */
+.queue-body {
+  background: linear-gradient(160deg, var(--purple-deep) 0%, #3A1656 100%);
+  color: var(--white);
+  min-height: 100vh;
+  font-family: var(--font-body);
+}
 
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.queue-brand { display: flex; align-items: center; gap: 10px; }
+.queue-brand .logo-word { color: var(--white); }
+.queue-clock {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold-light);
+}
+
+.queue-main { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.queue-title-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+}
+.queue-title-row h1 {
+  color: var(--white);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+}
+.queue-updated {
+  font-size: .85rem; color: rgba(255,255,255,.6);
+}
+
+.queue-list { display: flex; flex-direction: column; gap: 16px; }
+.queue-empty {
+  text-align: center; color: rgba(255,255,255,.7);
+  padding: 60px 20px; font-size: 1.1rem;
+}
+
+.queue-card {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.14);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.queue-number {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--gold-light);
+  letter-spacing: .04em;
+}
+.queue-service {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.queue-meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  font-size: .9rem; color: rgba(255,255,255,.75);
+}
+.queue-braider { color: var(--gold-light); font-weight: 600; }
+
+.queue-status {
+  padding: 6px 14px; border-radius: 999px;
+  font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  text-align: center;
+}
+.status-pending  { background: rgba(255,255,255,.15); color: #fff; }
+.status-active   { background: rgba(212,175,55,.25); color: var(--gold-light); }
+.status-done     { background: rgba(16,185,129,.25); color: #34d399; }
+
+/* Tablet / phone */
+@media (max-width: 640px) {
+  .queue-card {
+    grid-template-columns: 70px 1fr;
+    grid-template-areas:
+      "num service"
+      "num meta"
+      "status status";
+    gap: 10px 16px;
+    padding: 16px;
+  }
+  .queue-number { grid-area: num; font-size: 1.8rem; }
+  .queue-details { grid-area: service; }
+  .queue-meta { grid-area: meta; }
+  .queue-status { grid-area: status; justify-self: start; margin-top: 4px; }
+  .queue-clock { font-size: 1.2rem; }
+  .queue-main { padding: 16px; }
+}
