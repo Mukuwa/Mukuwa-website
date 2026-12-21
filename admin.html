@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Mukuwa Bookings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-word">MUKUWA</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <a href="news.html">News</a>
+        <a href="queue.html">Queue</a>
+        <span class="admin-badge">Admin</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KEY PROMPT -->
+  <section id="keyGate" class="container" style="padding: 80px 24px; max-width: 480px;">
+    <div class="card" style="padding: 32px 24px; text-align: center;">
+      <h2 style="color: var(--purple-deep); margin-bottom: 12px;">Admin Access</h2>
+      <p style="color: var(--muted); margin-bottom: 24px;">
+        Enter your admin key to manage bookings.
+      </p>
+      <div class="form-group">
+        <input type="password" id="adminKeyInput" placeholder="Admin key" autocomplete="off" />
+        <small class="field-error" id="errorKey"></small>
+      </div>
+      <button id="unlockBtn" class="btn btn--gold btn--block">Unlock</button>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="adminPanel" class="container" style="display:none; padding: 40px 24px 100px;">
+    <div class="admin-top">
+      <h1 style="color: var(--purple-deep); font-size: 1.8rem;">Bookings</h1>
+      <div class="admin-actions">
+        <button id="refreshBtn" class="btn btn--ghost" style="color: var(--purple); border-color: var(--border);">Refresh</button>
+        <button id="logoutBtn" class="btn btn--ghost" style="color: var(--purple); border-color: var(--border);">Lock</button>
+      </div>
+    </div>
+
+    <div id="adminStatus" class="admin-status"></div>
+
+    <div id="bookingList" class="admin-list"></div>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>
