@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Queue — Mukuwa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="queue-body">
+
+  <header class="queue-header">
+    <div class="queue-brand">
+      <span class="logo-mark">M</span>
+      <span class="logo-word">MUKUWA</span>
+    </div>
+    <div class="queue-clock" id="queueClock">—</div>
+  </header>
+
+  <main class="queue-main">
+    <div class="queue-title-row">
+      <h1>Today's Queue</h1>
+      <span class="queue-updated" id="queueUpdated">Loading…</span>
+    </div>
+
+    <div id="queueList" class="queue-list">
+      <p class="queue-empty">Loading today's queue…</p>
+    </div>
+  </main>
+
+  <script src="queue.js"></script>
+</body>
+</html>
