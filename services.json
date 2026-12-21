@@ -91,35 +91,23 @@
     }
   ],
 
-  "gallery": [
-    { "id": "g1", "kind": "photo", "label": "Knotless · Medium",  "caption": "Knotless Braids", "tone": "violet" },
-    { "id": "g2", "kind": "video", "label": "Passion Twists",     "caption": "Passion Twists",  "tone": "gold" },
-    { "id": "g3", "kind": "photo", "label": "Box Braids · Small", "caption": "Box Braids",      "tone": "plum" },
-    { "id": "g4", "kind": "photo", "label": "Cornrows · Jumbo",   "caption": "Cornrows",        "tone": "rose" },
-    { "id": "g5", "kind": "video", "label": "The Studio",         "caption": "Our Space",       "tone": "violet" },
-    { "id": "g6", "kind": "photo", "label": "Meet the Braiders",  "caption": "Our Team",        "tone": "gold" },
-    { "id": "g7", "kind": "photo", "label": "Knotless · Jumbo",   "caption": "Knotless Braids", "tone": "plum" },
-    { "id": "g8", "kind": "video", "label": "Behind the Chair",   "caption": "Studio Moments",  "tone": "rose" }
-  ],
+ "gallery": [
+  { "id": "g1", "kind": "photo", "label": "Knotless · Medium",  "caption": "Knotless Braids", "tone": "violet", "image": "images/gallery/knotless-medium.jpg" },
+  { "id": "g2", "kind": "video", "label": "Passion Twists",     "caption": "Passion Twists",  "tone": "gold",   "image": "images/gallery/passion-twists.jpg" },
+  { "id": "g3", "kind": "photo", "label": "Box Braids · Small", "caption": "Box Braids",      "tone": "plum",   "image": "images/gallery/box-braids-small.jpg" },
+  { "id": "g4", "kind": "photo", "label": "Cornrows · Jumbo",   "caption": "Cornrows",        "tone": "rose",   "image": "images/gallery/cornrows-jumbo.jpg" },
+  { "id": "g5", "kind": "video", "label": "The Studio",         "caption": "Our Space",       "tone": "violet", "image": "images/gallery/studio.jpg" },
+  { "id": "g6", "kind": "photo", "label": "Meet the Braiders",  "caption": "Our Team",        "tone": "gold",   "image": "images/gallery/team-preview.jpg" },
+  { "id": "g7", "kind": "photo", "label": "Knotless · Jumbo",   "caption": "Knotless Braids", "tone": "plum",   "image": "images/gallery/knotless-jumbo.jpg" },
+  { "id": "g8", "kind": "video", "label": "Behind the Chair",   "caption": "Studio Moments",  "tone": "rose",   "image": "images/gallery/behind-chair.jpg" }
+],
 
-  "team": [
-    { 
-      "id": "mercy", 
-      "name": "Mercy",  
-      "role": "Owner & Master Braider",       
-      "specialty": "Knotless & Boho",  
-      "bio": "With over 15 years of experience, Mercy is the heart of the salon. She specializes in flawless Knotless braids and custom styles.",
-      "image": "placeholder"
-    },
-    { 
-      "id": "sarah", 
-      "name": "Sarah",  
-      "role": "Senior Braider",       
-      "specialty": "Box Braids & Twists", 
-      "bio": "Sarah has the fastest hands in San Diego! She is known for her gentle touch and perfect box braid grid.",
-      "image": "placeholder"
-    }
-  ],
+ "team": [
+  { "id": "amina", "name": "Amina", "role": "Master Braider",      "specialties": ["Knotless", "Twists"],     "initials": "AM", "bio": "10+ years of knotless and protective styling.", "image": "images/team/amina.jpg" },
+  { "id": "grace", "name": "Grace", "role": "Senior Braider",      "specialties": ["Box Braids", "Cornrows"], "initials": "GR", "bio": "Precision cornrows and classic box braids.",     "image": "images/team/grace.jpg" },
+  { "id": "fatou", "name": "Fatou", "role": "Braiding Specialist", "specialties": ["Knotless", "Cornrows"],   "initials": "FA", "bio": "Gentle tension, flawless partings.",             "image": "images/team/fatou.jpg" },
+  { "id": "nadia", "name": "Nadia", "role": "Style Consultant",    "specialties": ["Consultations", "Color"], "initials": "NA", "bio": "Helps clients choose length, size, and hair.",   "image": "images/team/nadia.jpg" }
+],
 
   "announcements": [
     {
