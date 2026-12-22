@@ -16,7 +16,7 @@
     <div class="queue-clock" id="queueClock">—</div>
   </header>
 
-  <main class="queue-main">
+   <main class="queue-main">
     <div class="queue-title-row">
       <h1>Today's Queue</h1>
       <span class="queue-updated" id="queueUpdated">Loading…</span>
@@ -25,7 +25,31 @@
     <div id="queueList" class="queue-list">
       <p class="queue-empty">Loading today's queue…</p>
     </div>
+
+    <!-- Floor Mode controls -->
+    <div id="floorBar" class="floor-bar" style="display:none;">
+      <span class="floor-locked">🔒 Floor Mode</span>
+      <button id="floorExitBtn" class="btn btn--ghost" style="color: var(--white); border-color: rgba(255,255,255,.4); padding: 8px 16px; font-size: .85rem;">Exit Floor Mode</button>
+    </div>
+
+    <button id="floorUnlockBtn" class="floor-unlock-btn" aria-label="Unlock Floor Mode">Floor Mode</button>
   </main>
+
+  <!-- PIN MODAL -->
+  <div id="floorModal" class="floor-modal" style="display:none;">
+    <div class="floor-modal-card">
+      <h3 style="color: var(--purple-deep); margin-bottom: 8px;">Floor Mode</h3>
+      <p style="font-size:.9rem; color:var(--muted); margin-bottom:16px;">Enter the floor PIN to update appointment statuses.</p>
+      <input type="password" id="floorPinInput" class="floor-pin-input" placeholder="••••" inputmode="numeric" maxlength="8" />
+      <small class="field-error" id="floorError"></small>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button id="floorCancelBtn" class="btn btn--ghost" style="flex:1; color:var(--purple); border-color:var(--border);">Cancel</button>
+        <button id="floorConfirmBtn" class="btn btn--gold" style="flex:1;">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  
 
   <script src="queue.js"></script>
 </body>
