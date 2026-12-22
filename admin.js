@@ -239,4 +239,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (adminState.refreshTimer) clearInterval(adminState.refreshTimer);
     showGate();
   });
+   document.getElementById("resetFloorBtn").addEventListener("click", async () => {
+  if (!confirm("Unpair all floor devices? Every tablet/phone will need the floor PIN again.")) return;
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "floorResetDevices", key: adminState.key }),
+      headers: { "Content-Type": "text/plain;charset=utf-8" }
+    });
+    const data = await res.json();
+    if (data.result === "success") {
+      alert("All floor devices have been unpaired.");
+    } else {
+      alert(data.message || "Failed to reset devices.");
+    }
+  } catch (err) {
+    alert("Network error.");
+  }
 });
+});
+
+
