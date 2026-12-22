@@ -50,6 +50,36 @@
       </div>
     </div>
 
+        <div class="admin-top">
+      <h1 style="color: var(--purple-deep); font-size: 1.8rem;">Bookings</h1>
+      <div class="admin-actions">
+        <button id="refreshBtn" class="btn btn--ghost" style="color: var(--purple); border-color: var(--border);">Refresh</button>
+        <button id="logoutBtn" class="btn btn--ghost" style="color: var(--purple); border-color: var(--border);">Lock</button>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="admin-filters">
+      <div class="filter-chips" id="filterChips">
+        <button class="filter-chip" data-filter="today">Today</button>
+        <button class="filter-chip active" data-filter="upcoming">Upcoming</button>
+        <button class="filter-chip" data-filter="week">This Week</button>
+        <button class="filter-chip" data-filter="all">All</button>
+      </div>
+
+      <div class="filter-range" id="filterRange" style="display:none;">
+        <label>
+          <span>From</span>
+          <input type="date" id="rangeFrom" />
+        </label>
+        <label>
+          <span>To</span>
+          <input type="date" id="rangeTo" />
+        </label>
+        <button id="applyRange" class="btn btn--gold" style="padding:10px 18px;">Apply</button>
+      </div>
+    </div>
+
     <div id="adminStatus" class="admin-status"></div>
 
     <div id="bookingList" class="admin-list"></div>
