@@ -8,7 +8,10 @@ const STORAGE_KEY = "mukuwaAdminKey";
 const adminState = {
   key: null,
   bookings: [],
-  refreshTimer: null
+  refreshTimer: null,
+  filter: "upcoming",
+  from: "",
+  to: ""
 };
 
 const STATUS_OPTIONS = ["Pending", "Approved", "In Progress", "Done", "Cancelled"];
