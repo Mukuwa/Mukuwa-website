@@ -44,10 +44,18 @@ async function loadBookings() {
   const statusEl = document.getElementById("adminStatus");
   statusEl.textContent = "Loading bookings…";
 
+  const payload = {
+    action: "adminList",
+    key: adminState.key,
+    filter: adminState.filter,
+    from: adminState.from,
+    to: adminState.to
+  };
+
   try {
     const res = await fetch(SCRIPT_URL, {
       method: "POST",
-      body: JSON.stringify({ action: "adminList", key: adminState.key }),
+      body: JSON.stringify(payload),
       headers: { "Content-Type": "text/plain;charset=utf-8" }
     });
     const data = await res.json();
@@ -59,13 +67,12 @@ async function loadBookings() {
 
     adminState.bookings = data.bookings || [];
     renderBookings();
-    statusEl.textContent = `Updated ${new Date().toLocaleTimeString()} · ${adminState.bookings.length} booking(s)`;
+    statusEl.textContent = `Updated ${new Date().toLocaleTimeString()} · ${adminState.bookings.length} booking(s) · filter: ${adminState.filter}`;
   } catch (err) {
     console.error("Load error:", err);
     statusEl.textContent = "Network error loading bookings.";
   }
 }
-
 /* ---------- Render ---------- */
 function renderBookings() {
   const list = document.getElementById("bookingList");
