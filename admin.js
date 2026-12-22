@@ -171,9 +171,49 @@ function startAutoRefresh() {
   adminState.refreshTimer = setInterval(loadBookings, 30000);
 }
 
+function wireFilters() {
+  const chips = document.querySelectorAll(".filter-chip");
+  const rangeBox = document.getElementById("filterRange");
+
+  chips.forEach(chip => {
+    chip.addEventListener("click", () => {
+      chips.forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+
+      const f = chip.dataset.filter;
+      adminState.filter = f;
+
+      if (f === "all") {
+        rangeBox.style.display = "flex";
+      } else {
+        rangeBox.style.display = "none";
+      }
+
+      loadBookings();
+    });
+  });
+
+  document.getElementById("applyRange").addEventListener("click", () => {
+    const from = document.getElementById("rangeFrom").value;
+    const to   = document.getElementById("rangeTo").value;
+    if (!from && !to) {
+      alert("Pick at least one date.");
+      return;
+    }
+    adminState.filter = "range";
+    adminState.from = from;
+    adminState.to = to;
+    // Visually mark "All" chip as active to indicate custom mode (optional)
+    chips.forEach(c => c.classList.remove("active"));
+    loadBookings();
+  });
+}
+
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  const savedKey = localStorage.getItem(STORAGE_KEY);
+  wireFilters(); // wire chip click handlers once, always
+   
+const savedKey = localStorage.getItem(STORAGE_KEY);
   if (savedKey) {
     adminState.key = savedKey;
     showPanel();
