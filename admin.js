@@ -211,9 +211,9 @@ function wireFilters() {
 
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  wireFilters(); // wire chip click handlers once, always
-   
-const savedKey = localStorage.getItem(STORAGE_KEY);
+  wireFilters();
+
+  const savedKey = localStorage.getItem(STORAGE_KEY);
   if (savedKey) {
     adminState.key = savedKey;
     showPanel();
