@@ -1,6 +1,6 @@
 async function initGallery() {
   try {
-    const res = await fetch("services.json");
+    const res = await fetch("services.json?v=" + Date.now());
     if (!res.ok) throw new Error("Failed to fetch services.json");
     const data = await res.json();
 
