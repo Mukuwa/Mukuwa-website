@@ -5,6 +5,8 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw6h1i5Nsh8bhuXI45UWdik4mKvUcw_8qG6NJH_9vNGpXbhyp20_KwxDf3anWb8LF9bA/exec";
 const STORAGE_KEY = "mukuwaAdminKey";
 
+let servicesCache = null;
+
 const adminState = {
   key: null,
   bookings: [],
@@ -257,6 +259,190 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Network error.");
   }
 });
+   document.querySelectorAll(".admin-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".admin-tab-panel").forEach(p => p.style.display = "none");
+    tab.classList.add("active");
+    document.getElementById(`tab-${tab.dataset.tab}`).style.display = "block";
+    if (tab.dataset.tab === "styles" || tab.dataset.tab === "team" || tab.dataset.tab === "news" || tab.dataset.tab === "settings") {
+      if (!servicesCache) loadServicesFromGithub();
+    }
+  });
 });
 
+document.getElementById("saveStylesBtn").addEventListener("click", saveStyles);
+document.getElementById("saveTeamBtn").addEventListener("click", saveTeam);
+document.getElementById("saveNewsBtn").addEventListener("click", saveNews);
+document.getElementById("saveLengthChartBtn").addEventListener("click", async () => {
+  const lengthChart = {
+    image: document.getElementById("lengthChartPath").value.trim(),
+    alt: "Mukuwa Braiding Length Chart",
+    caption: "Length Chart — Neck to Ankle"
+  };
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminSetLengthChart", key: adminState.key, lengthChart }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  alert(data.result === "success" ? "Length chart path saved." : (data.message || "Failed."));
+});
+});
+/* ---------- Load services.json from GitHub ---------- */
+async function loadServicesFromGithub() {
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminGetServices", key: adminState.key }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  if (data.result === "success") {
+    servicesCache = data.services;
+    renderStylesEditor();
+    renderTeamEditor();
+    renderNewsEditor();
+    document.getElementById("lengthChartPath").value = servicesCache.lengthChart?.image || "";
+  } else {
+    alert(data.message || "Failed to load services.");
+  }
+}
+
+/* ---------- Styles Editor ---------- */
+function renderStylesEditor() {
+  const wrap = document.getElementById("stylesEditor");
+  wrap.innerHTML = servicesCache.styles.map((s, idx) => `
+    <article class="style-edit card" data-idx="${idx}">
+      <div class="style-edit-head">
+        <strong>${s.name}</strong>
+        <button class="mini-btn danger" onclick="removeStyle(${idx})">Remove</button>
+      </div>
+      <label>Name <input type="text" data-field="name" value="${s.name}" /></label>
+      <label>Description <input type="text" data-field="description" value="${s.description || ''}" /></label>
+      <div class="price-grid-edit">
+        ${["Jumbo","Large","Medium","Small","Extra Small"].map(size => `
+          <div class="price-row">
+            <span>${size}</span>
+            ${["Neck","Shoulder","Bra Strap","Waist","Hip","Ankle"].map((len, li) => `
+              <input type="number" data-field="labor" data-size="${size}" data-li="${li}"
+                     value="${s.laborGrid?.[size]?.[li] ?? ''}" />
+            `).join("")}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  `).join("");
+}
+
+function collectStyles() {
+  const cards = document.querySelectorAll("#stylesEditor .style-edit");
+  const styles = [];
+  cards.forEach(card => {
+    const idx = Number(card.dataset.idx);
+    const base = servicesCache.styles[idx];
+    const s = JSON.parse(JSON.stringify(base));
+    s.name = card.querySelector('[data-field="name"]').value.trim();
+    s.description = card.querySelector('[data-field="description"]').value.trim();
+    card.querySelectorAll('input[data-field="labor"]').forEach(inp => {
+      const size = inp.dataset.size;
+      const li = Number(inp.dataset.li);
+      if (!s.laborGrid) s.laborGrid = {};
+      if (!s.laborGrid[size]) s.laborGrid[size] = [0,0,0,0,0,0];
+      s.laborGrid[size][li] = Number(inp.value) || 0;
+    });
+    styles.push(s);
+  });
+  return styles;
+}
+
+function removeStyle(idx) {
+  if (!confirm("Remove this style?")) return;
+  servicesCache.styles.splice(idx, 1);
+  renderStylesEditor();
+}
+
+async function saveStyles() {
+  const styles = collectStyles();
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminSaveStyles", key: adminState.key, styles }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  alert(data.result === "success" ? "Styles saved." : (data.message || "Save failed."));
+}
+
+/* ---------- Team Editor ---------- */
+function renderTeamEditor() {
+  const wrap = document.getElementById("teamEditor");
+  wrap.innerHTML = servicesCache.team.map((m, idx) => `
+    <article class="team-edit card" data-idx="${idx}">
+      <label>Name <input type="text" data-field="name" value="${m.name}" /></label>
+      <label>Role <input type="text" data-field="role" value="${m.role || ''}" /></label>
+      <label>Bio <input type="text" data-field="bio" value="${m.bio || ''}" /></label>
+      <label>Specialties (comma-separated) <input type="text" data-field="specialties" value="${(m.specialties || []).join(', ')}" /></label>
+      <label>Image path <input type="text" data-field="image" value="${m.image || ''}" /></label>
+    </article>
+  `).join("");
+}
+function collectTeam() {
+  return Array.from(document.querySelectorAll("#teamEditor .team-edit")).map((card, i) => {
+    const base = servicesCache.team[i] || {};
+    return {
+      ...base,
+      name: card.querySelector('[data-field="name"]').value.trim(),
+      role: card.querySelector('[data-field="role"]').value.trim(),
+      bio: card.querySelector('[data-field="bio"]').value.trim(),
+      specialties: card.querySelector('[data-field="specialties"]').value.split(",").map(x => x.trim()).filter(Boolean),
+      image: card.querySelector('[data-field="image"]').value.trim()
+    };
+  });
+}
+async function saveTeam() {
+  const team = collectTeam();
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminSaveTeam", key: adminState.key, team }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  alert(data.result === "success" ? "Team saved." : (data.message || "Save failed."));
+}
+
+/* ---------- News Editor ---------- */
+function renderNewsEditor() {
+  const wrap = document.getElementById("newsEditor");
+  wrap.innerHTML = (servicesCache.announcements || []).map((a, idx) => `
+    <article class="news-edit card" data-idx="${idx}">
+      <label>Title <input type="text" data-field="title" value="${a.title || ''}" /></label>
+      <label>Message <textarea data-field="message" rows="3">${a.message || ''}</textarea></label>
+      <label>Date <input type="date" data-field="date" value="${(a.date || '').slice(0,10)}" /></label>
+      <label class="inline-check"><input type="checkbox" data-field="isActive" ${a.isActive ? "checked" : ""}/> Active</label>
+      <label class="inline-check"><input type="checkbox" data-field="isFeatured" ${a.isFeatured ? "checked" : ""}/> Featured (shows on home banner)</label>
+    </article>
+  `).join("");
+}
+function collectNews() {
+  return Array.from(document.querySelectorAll("#newsEditor .news-edit")).map((card, i) => {
+    const base = servicesCache.announcements?.[i] || {};
+    return {
+      ...base,
+      title: card.querySelector('[data-field="title"]').value.trim(),
+      message: card.querySelector('[data-field="message"]').value.trim(),
+      date: card.querySelector('[data-field="date"]').value,
+      isActive: card.querySelector('[data-field="isActive"]').checked,
+      isFeatured: card.querySelector('[data-field="isFeatured"]').checked
+    };
+  });
+}
+async function saveNews() {
+  const announcements = collectNews();
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminSaveAnnouncements", key: adminState.key, announcements }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  alert(data.result === "success" ? "Announcements saved." : (data.message || "Save failed."));
+}
 
