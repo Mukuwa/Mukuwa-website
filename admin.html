@@ -43,6 +43,13 @@
   <!-- ADMIN DASHBOARD -->
   <section id="adminPanel" class="container" style="display:none; padding: 40px 24px 100px;">
     <div class="admin-top">
+      <nav class="admin-tabs" id="adminTabs">
+  <button class="admin-tab active" data-tab="bookings">Bookings</button>
+  <button class="admin-tab" data-tab="styles">Styles & Pricing</button>
+  <button class="admin-tab" data-tab="team">Team</button>
+  <button class="admin-tab" data-tab="news">News</button>
+  <button class="admin-tab" data-tab="settings">Settings</button>
+</nav>
       <h1 style="color: var(--purple-deep); font-size: 1.8rem;">Bookings</h1>
       <div class="admin-actions">
         <button id="refreshBtn" class="btn btn--ghost" style="color: var(--purple); border-color: var(--border);">Refresh</button>
@@ -54,6 +61,8 @@
 
 
     <!-- FILTER BAR -->
+    <!-- Bookings tab (existing content wrapped) -->
+<div class="admin-tab-panel" id="tab-bookings">
     <div class="admin-filters">
       <div class="filter-chips" id="filterChips">
         <button class="filter-chip" data-filter="today">Today</button>
@@ -78,6 +87,60 @@
     <div id="adminStatus" class="admin-status"></div>
 
     <div id="bookingList" class="admin-list"></div>
+  />
+<!-- Styles tab -->
+<div class="admin-tab-panel" id="tab-styles" style="display:none;">
+  <div class="admin-section-head">
+    <h2>Styles & Pricing</h2>
+    <button id="addStyleBtn" class="btn btn--gold">+ Add Style</button>
+  </div>
+  <div id="stylesEditor"></div>
+  <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end;">
+    <button id="saveStylesBtn" class="btn btn--gold">Save Styles</button>
+  </div>
+</div>
+
+<!-- Team tab -->
+<div class="admin-tab-panel" id="tab-team" style="display:none;">
+  <div class="admin-section-head">
+    <h2>Team</h2>
+    <button id="addTeamBtn" class="btn btn--gold">+ Add Braider</button>
+  </div>
+  <div id="teamEditor"></div>
+  <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end;">
+    <button id="saveTeamBtn" class="btn btn--gold">Save Team</button>
+  </div>
+</div>
+
+<!-- News tab -->
+<div class="admin-tab-panel" id="tab-news" style="display:none;">
+  <div class="admin-section-head">
+    <h2>Announcements</h2>
+    <button id="addNewsBtn" class="btn btn--gold">+ Add Announcement</button>
+  </div>
+  <div id="newsEditor"></div>
+  <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end;">
+    <button id="saveNewsBtn" class="btn btn--gold">Save Announcements</button>
+  </div>
+</div>
+
+<!-- Settings tab -->
+<div class="admin-tab-panel" id="tab-settings" style="display:none;">
+  <h2>Settings</h2>
+  <p style="color:var(--muted); margin-bottom:16px;">Manage floor devices and length chart.</p>
+  <div class="settings-block">
+    <h3>Length Chart Image</h3>
+    <label>Image path (in your repo)</label>
+    <input type="text" id="lengthChartPath" placeholder="images/length-chart.png" />
+    <button id="saveLengthChartBtn" class="btn btn--gold" style="margin-top:10px;">Save Length Chart Path</button>
+  </div>
+  <div class="settings-block">
+    <h3>Floor Devices</h3>
+    <div id="deviceList" style="font-size:.85rem; color:var(--muted);">Loading…</div>
+    <button id="resetFloorBtn" class="btn btn--gold" style="margin-top:10px;">Unpair All Devices</button>
+  </div>
+</div>
+  
   </section>
 
   <script src="admin.js"></script>
