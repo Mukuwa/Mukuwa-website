@@ -9,7 +9,7 @@ const money = (n) => `$${n.toLocaleString()}`;
 
 async function init() {
   try {
-    const res = await fetch("services.json");
+    const res = await fetch("services.json?v=" + Date.now());
     if (!res.ok) throw new Error("services.json failed to load (" + res.status + ")");
     state.data = await res.json();
   } catch (err) {
