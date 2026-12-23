@@ -1,6 +1,6 @@
 /* team.js — Mukuwa Team Page */
 async function initTeam() {
-  const res = await fetch("services.json");
+  const res = await fetch("services.json?v=" + Date.now());
   const data = await res.json();
   
   const grid = document.getElementById("fullTeamGrid");
