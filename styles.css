@@ -1421,3 +1421,35 @@
   .queue-card .floor-actions { justify-content: flex-start; flex-wrap: wrap; }
   .floor-bar { flex-direction: column; gap: 8px; align-items: flex-start; }
 }
+
+.admin-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0;
+  border-bottom: 1px solid var(--border); padding-bottom: 10px;
+}
+.admin-tab {
+  padding: 10px 16px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--white);
+  color: var(--ink); font-weight: 600; cursor: pointer;
+}
+.admin-tab.active { background: var(--purple); color: var(--white); border-color: var(--purple); }
+.admin-tab-panel { margin-top: 16px; }
+.style-edit, .team-edit, .news-edit { margin-bottom: 16px; padding: 20px; }
+.style-edit label, .team-edit label, .news-edit label {
+  display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px;
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .08em;
+  font-weight: 700; color: var(--purple);
+}
+.style-edit input, .team-edit input, .news-edit input, .news-edit textarea {
+  padding: 10px 12px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-size: .95rem; font-family: var(--font-body);
+}
+.price-grid-edit { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.price-row { display: grid; grid-template-columns: 90px repeat(6, 1fr); gap: 4px; align-items: center; }
+.price-row input { padding: 6px; text-align: center; font-size: .85rem; }
+.style-edit-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.mini-btn { padding: 6px 12px; border-radius: 999px; border: none; cursor: pointer; font-weight: 700; font-size: .8rem; }
+.mini-btn.danger { background: #FEE2E2; color: #B91C1C; }
+@media (max-width: 640px) {
+  .price-row { grid-template-columns: 70px repeat(3, 1fr); }
+  .price-row input:nth-child(n+5) { display: none; }
+}
