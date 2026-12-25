@@ -46,6 +46,7 @@
       <nav class="admin-tabs" id="adminTabs">
   <button class="admin-tab active" data-tab="bookings">Bookings</button>
   <button class="admin-tab" data-tab="styles">Styles & Pricing</button>
+  <button class="admin-tab" data-tab="photos">Photos</button>
   <button class="admin-tab" data-tab="team">Team</button>
   <button class="admin-tab" data-tab="news">News</button>
   <button class="admin-tab" data-tab="settings">Settings</button>
@@ -97,6 +98,23 @@
   <div id="stylesEditor"></div>
   <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end;">
     <button id="saveStylesBtn" class="btn btn--gold">Save Styles</button>
+  </div>
+</div>
+
+  <div class="admin-tab-panel" id="tab-photos" style="display:none;">
+  <div class="admin-section-head">
+    <h2>Photos</h2>
+    <p style="color:var(--muted); font-size:.9rem;">Upload images for the Gallery and Team.</p>
+  </div>
+
+  <div class="photo-upload-section">
+    <h3>Gallery</h3>
+    <div id="galleryPhotoList" class="photo-list"></div>
+  </div>
+
+  <div class="photo-upload-section">
+    <h3>Team</h3>
+    <div id="teamPhotoList" class="photo-list"></div>
   </div>
 </div>
 
