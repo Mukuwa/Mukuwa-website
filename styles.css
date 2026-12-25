@@ -1453,3 +1453,37 @@
   .price-row { grid-template-columns: 70px repeat(3, 1fr); }
   .price-row input:nth-child(n+5) { display: none; }
 }
+/* ============================================================
+   ADMIN PHOTO UPLOADS
+   ============================================================ */
+.photo-upload-section { margin-bottom: 32px; }
+.photo-upload-section h3 { color: var(--purple-deep); margin-bottom: 12px; }
+
+.photo-list { display: flex; flex-direction: column; gap: 12px; }
+
+.photo-item {
+  display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px;
+}
+.photo-thumb {
+  width: 72px; height: 72px; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--gold) 100%);
+  color: var(--white); display: grid; place-items: center; font-weight: 700; font-size: .75rem;
+  text-align: center; padding: 4px;
+}
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.photo-info { min-width: 0; }
+.photo-info strong { display: block; color: var(--purple-deep); font-size: .95rem; }
+.photo-info span {
+  display: block; font-size: .75rem; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.photo-btn { padding: 10px 16px; font-size: .85rem; cursor: pointer; }
+
+@media (max-width: 520px) {
+  .photo-item { grid-template-columns: 56px 1fr; }
+  .photo-thumb { width: 56px; height: 56px; }
+  .photo-btn { grid-column: 1 / -1; text-align: center; }
+}
