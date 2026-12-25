@@ -259,35 +259,71 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Network error.");
   }
 });
-   document.querySelectorAll(".admin-tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
-    document.querySelectorAll(".admin-tab-panel").forEach(p => p.style.display = "none");
-    tab.classList.add("active");
-    document.getElementById(`tab-${tab.dataset.tab}`).style.display = "block";
-    if (tab.dataset.tab === "styles" || tab.dataset.tab === "team" || tab.dataset.tab === "news" || tab.dataset.tab === "settings") {
-      if (!servicesCache) loadServicesFromGithub();
+  /* ---------- Init ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  wireFilters();
+  wireTabs();   // <-- wire tabs first, always
+
+  const savedKey = localStorage.getItem(STORAGE_KEY);
+  if (savedKey) {
+    adminState.key = savedKey;
+    showPanel();
+    loadBookings();
+    startAutoRefresh();
+  } else {
+    showGate();
+  }
+
+  document.getElementById("unlockBtn").addEventListener("click", () => {
+    unlockWithKey(document.getElementById("adminKeyInput").value.trim());
+  });
+
+  document.getElementById("adminKeyInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") unlockWithKey(e.target.value.trim());
+  });
+
+  document.getElementById("refreshBtn").addEventListener("click", loadBookings);
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    adminState.key = null;
+    if (adminState.refreshTimer) clearInterval(adminState.refreshTimer);
+    showGate();
+  });
+
+  document.getElementById("resetFloorBtn").addEventListener("click", async () => {
+    if (!confirm("Unpair all floor devices? Every tablet/phone will need the floor PIN again.")) return;
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "floorResetDevices", key: adminState.key }),
+        headers: { "Content-Type": "text/plain;charset=utf-8" }
+      });
+      const data = await res.json();
+      if (data.result === "success") alert("All floor devices have been unpaired.");
+      else alert(data.message || "Failed to reset devices.");
+    } catch (err) {
+      alert("Network error.");
     }
   });
-});
 
-document.getElementById("saveStylesBtn").addEventListener("click", saveStyles);
-document.getElementById("saveTeamBtn").addEventListener("click", saveTeam);
-document.getElementById("saveNewsBtn").addEventListener("click", saveNews);
-document.getElementById("saveLengthChartBtn").addEventListener("click", async () => {
-  const lengthChart = {
-    image: document.getElementById("lengthChartPath").value.trim(),
-    alt: "Mukuwa Braiding Length Chart",
-    caption: "Length Chart — Neck to Ankle"
-  };
-  const res = await fetch(SCRIPT_URL, {
-    method: "POST",
-    body: JSON.stringify({ action: "adminSetLengthChart", key: adminState.key, lengthChart }),
-    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  document.getElementById("saveStylesBtn").addEventListener("click", saveStyles);
+  document.getElementById("saveTeamBtn").addEventListener("click", saveTeam);
+  document.getElementById("saveNewsBtn").addEventListener("click", saveNews);
+  document.getElementById("saveLengthChartBtn").addEventListener("click", async () => {
+    const lengthChart = {
+      image: document.getElementById("lengthChartPath").value.trim(),
+      alt: "Mukuwa Braiding Length Chart",
+      caption: "Length Chart — Neck to Ankle"
+    };
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "adminSetLengthChart", key: adminState.key, lengthChart }),
+      headers: { "Content-Type": "text/plain;charset=utf-8" }
+    });
+    const data = await res.json();
+    alert(data.result === "success" ? "Length chart path saved." : (data.message || "Failed."));
   });
-  const data = await res.json();
-  alert(data.result === "success" ? "Length chart path saved." : (data.message || "Failed."));
-});
 });
 /* ---------- Load services.json from GitHub ---------- */
 async function loadServicesFromGithub() {
@@ -302,7 +338,9 @@ async function loadServicesFromGithub() {
     renderStylesEditor();
     renderTeamEditor();
     renderNewsEditor();
-    document.getElementById("lengthChartPath").value = servicesCache.lengthChart?.image || "";
+    renderPhotoLists();
+    const lc = document.getElementById("lengthChartPath");
+    if (lc) lc.value = servicesCache.lengthChart?.image || "";
   } else {
     alert(data.message || "Failed to load services.");
   }
@@ -536,5 +574,73 @@ async function saveNews() {
   });
   const data = await res.json();
   alert(data.result === "success" ? "Announcements saved." : (data.message || "Save failed."));
+}
+
+   /* ---------- Tabs ---------- */
+function wireTabs() {
+  document.querySelectorAll(".admin-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+
+      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      document.querySelectorAll(".admin-tab-panel").forEach(p => p.style.display = "none");
+
+      const panel = document.getElementById(`tab-${target}`);
+      if (!panel) {
+        console.warn(`Panel #tab-${target} not found in DOM.`);
+        return;
+      }
+      panel.style.display = "block";
+
+      if (target === "bookings") return;
+
+      const renderFor = (t) => {
+        if (t === "photos")   renderPhotoLists();
+        if (t === "styles")   renderStylesEditor();
+        if (t === "team")     renderTeamEditor();
+        if (t === "news")     renderNewsEditor();
+        if (t === "settings") populateSettings();
+      };
+
+      if (!servicesCache) {
+        loadServicesFromGithub().then(() => renderFor(target));
+      } else {
+        renderFor(target);
+      }
+    });
+  });
+}
+
+function populateSettings() {
+  const pathInput = document.getElementById("lengthChartPath");
+  if (pathInput) pathInput.value = servicesCache.lengthChart?.image || "";
+  loadDevices();
+}
+
+async function loadDevices() {
+  const el = document.getElementById("deviceList");
+  if (!el) return;
+  el.textContent = "Loading…";
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "adminListDevices", key: adminState.key }),
+      headers: { "Content-Type": "text/plain;charset=utf-8" }
+    });
+    const data = await res.json();
+    if (data.result !== "success") { el.textContent = data.message || "Failed to load."; return; }
+    if (!data.devices?.length) { el.textContent = "No paired devices."; return; }
+    el.innerHTML = data.devices.map(d => `
+      <div style="padding:6px 0; border-bottom:1px solid var(--border);">
+        <strong>${d.label || "Device"}</strong><br>
+        <span style="font-size:.75rem;">${d.id}</span><br>
+        <span style="font-size:.7rem; color:var(--muted);">Paired ${new Date(d.pairedAt).toLocaleString()}</span>
+      </div>
+    `).join("");
+  } catch (err) {
+    el.textContent = "Network error loading devices.";
+  }
 }
 
