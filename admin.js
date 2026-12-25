@@ -308,6 +308,98 @@ async function loadServicesFromGithub() {
   }
 }
 
+//////
+function renderPhotoLists() {
+  const gallery = document.getElementById("galleryPhotoList");
+  const team = document.getElementById("teamPhotoList");
+
+  gallery.innerHTML = (servicesCache.gallery || []).map(g => `
+    <div class="photo-item" data-id="${g.id}" data-folder="gallery">
+      <div class="photo-thumb">
+        ${g.image ? `<img src="${g.image}" alt="${g.caption}">` : `<span>${g.caption}</span>`}
+      </div>
+      <div class="photo-info">
+        <strong>${g.caption}</strong>
+        <span>${g.image || "No image yet"}</span>
+      </div>
+      <label class="btn btn--gold photo-btn">
+        Upload
+        <input type="file" accept="image/*" hidden onchange="handlePhotoUpload(this, 'gallery', '${g.id}')" />
+      </label>
+    </div>
+  `).join("");
+
+  team.innerHTML = (servicesCache.team || []).map(t => `
+    <div class="photo-item" data-id="${t.id}" data-folder="team">
+      <div class="photo-thumb">
+        ${t.image ? `<img src="${t.image}" alt="${t.name}">` : `<span>${t.initials || t.name}</span>`}
+      </div>
+      <div class="photo-info">
+        <strong>${t.name}</strong>
+        <span>${t.image || "No image yet"}</span>
+      </div>
+      <label class="btn btn--gold photo-btn">
+        Upload
+        <input type="file" accept="image/*" hidden onchange="handlePhotoUpload(this, 'team', '${t.id}')" />
+      </label>
+    </div>
+  `).join("");
+}
+
+async function handlePhotoUpload(inputEl, folder, itemId) {
+  const file = inputEl.files?.[0];
+  if (!file) return;
+
+  // Basic size + type guard
+  if (!file.type.startsWith("image/")) { alert("Please choose an image file."); return; }
+  if (file.size > 4 * 1024 * 1024) { alert("Image must be under 4 MB."); return; }
+
+  const base64 = await fileToBase64(file);
+  const ext = file.name.split(".").pop().toLowerCase();
+  const safeFilename = `${itemId}-${Date.now()}.${ext}`;
+
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "adminUploadImage",
+      key: adminState.key,
+      folder,
+      filename: safeFilename,
+      base64
+    }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const up = await res.json();
+  if (up.result !== "success") { alert(up.message || "Upload failed."); return; }
+
+  // Point the service entry at the new path
+  const updateAction = folder === "team" ? "adminUpdateTeamImage" : "adminUpdateGalleryItem";
+  const res2 = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: updateAction, key: adminState.key, id: itemId, path: up.path }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const upd = await res2.json();
+  if (upd.result !== "success") { alert(upd.message || "Path update failed."); return; }
+
+  alert("Uploaded! Cloudflare will redeploy in ~30 seconds.");
+  await loadServicesFromGithub();
+  renderPhotoLists();
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result;
+      resolve(result.split(",")[1]); // strip "data:...;base64,"
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+//////
+
 /* ---------- Styles Editor ---------- */
 function renderStylesEditor() {
   const wrap = document.getElementById("stylesEditor");
