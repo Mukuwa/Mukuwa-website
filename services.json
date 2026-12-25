@@ -3,35 +3,80 @@
     "name": "Mukuwa African Hair Braiding Salon",
     "tagline": "The art of braiding, elevated.",
     "subTagline": "Labor-only pricing. Transparent totals. Master braiders.",
-    "hours": "Mon–Sat · 9am–7pm",
+    "hours": "Mon?Sat ? 9am?7pm",
     "phone": "(619) 577-6392",
     "instagram": "@mukuwa"
   },
-
-  "lengths": ["Neck", "Shoulder", "Bra Strap", "Waist", "Hip", "Ankle"],
-
-  "lengthChart": {
-  "image": "images/length-chart.png",
-  "alt": "Mukuwa Braiding Length Chart — Neck to Ankle",
-  "caption": "Length Chart — Neck to Ankle"
-},
-  
-  "sizes":   ["Jumbo", "Large", "Medium", "Small", "Extra Small"],
-
-  "hairOptions": {
-    "own":      { "id": "own",      "label": "Bring my own hair",       "type": "flat",    "fee": 0 },
-    "straight": { "id": "straight", "label": "Straight braiding hair",  "type": "flat",    "fee": 25 },
-    "curly":    { "id": "curly",    "label": "Curly hair (per pack)",   "type": "perPack",
-                  "packs": { "short": 10, "long": 12 } }
-  },
-   "sizeGuide": [
-    { "id": "jumbo",       "label": "Jumbo",       "image": "images/jumbo.png" },
-    { "id": "large",       "label": "Large",       "image": "images/large.png" },
-    { "id": "medium",      "label": "Medium",      "image": "images/medium.png" },
-    { "id": "small",       "label": "Small",       "image": "images/small.png" },
-    { "id": "extra-small", "label": "Extra Small", "image": "images/extra-small.png" }
+  "lengths": [
+    "Neck",
+    "Shoulder",
+    "Bra Strap",
+    "Waist",
+    "Hip",
+    "Ankle"
   ],
-
+  "lengthChart": {
+    "image": "images/length-chart.png",
+    "alt": "Mukuwa Braiding Length Chart",
+    "caption": "Length Chart ? Neck to Ankle"
+  },
+  "sizes": [
+    "Jumbo",
+    "Large",
+    "Medium",
+    "Small",
+    "Extra Small"
+  ],
+  "hairOptions": {
+    "own": {
+      "id": "own",
+      "label": "Bring my own hair",
+      "type": "flat",
+      "fee": 0
+    },
+    "straight": {
+      "id": "straight",
+      "label": "Straight braiding hair",
+      "type": "flat",
+      "fee": 25
+    },
+    "curly": {
+      "id": "curly",
+      "label": "Curly hair (per pack)",
+      "type": "perPack",
+      "packs": {
+        "short": 10,
+        "long": 12
+      }
+    }
+  },
+  "sizeGuide": [
+    {
+      "id": "jumbo",
+      "label": "Jumbo",
+      "image": "images/jumbo.png"
+    },
+    {
+      "id": "large",
+      "label": "Large",
+      "image": "images/large.png"
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "image": "images/medium.png"
+    },
+    {
+      "id": "small",
+      "label": "Small",
+      "image": "images/small.png"
+    },
+    {
+      "id": "extra-small",
+      "label": "Extra Small",
+      "image": "images/extra-small.png"
+    }
+  ],
   "styles": [
     {
       "id": "knotless-braids",
@@ -39,13 +84,54 @@
       "description": "Tension-free, natural-looking braids.",
       "image": "",
       "laborGrid": {
-        "Jumbo":       [120, 140, 160, 180, 200, 220],
-        "Large":       [140, 160, 180, 200, 220, 240],
-        "Medium":      [160, 180, 200, 220, 240, 260],
-        "Small":       [180, 200, 220, 240, 260, 280],
-        "Extra Small": [200, 220, 240, 260, 280, 300]
+        "Jumbo": [
+          120,
+          140,
+          160,
+          180,
+          200,
+          220
+        ],
+        "Large": [
+          140,
+          160,
+          180,
+          200,
+          220,
+          240
+        ],
+        "Medium": [
+          160,
+          180,
+          200,
+          220,
+          240,
+          260
+        ],
+        "Small": [
+          180,
+          200,
+          220,
+          240,
+          260,
+          280
+        ],
+        "Extra Small": [
+          200,
+          220,
+          240,
+          260,
+          280,
+          300
+        ]
       },
-      "estimatedPacks": { "Jumbo": 2, "Large": 3, "Medium": 4, "Small": 6, "Extra Small": 8 }
+      "estimatedPacks": {
+        "Jumbo": 2,
+        "Large": 3,
+        "Medium": 4,
+        "Small": 6,
+        "Extra Small": 8
+      }
     },
     {
       "id": "box-braids",
@@ -53,13 +139,54 @@
       "description": "Classic, uniform square-parted braids.",
       "image": "",
       "laborGrid": {
-        "Jumbo":       [110, 130, 150, 170, 190, 210],
-        "Large":       [130, 150, 170, 190, 210, 230],
-        "Medium":      [150, 170, 190, 210, 230, 250],
-        "Small":       [170, 190, 210, 230, 250, 270],
-        "Extra Small": [190, 210, 230, 250, 270, 290]
+        "Jumbo": [
+          110,
+          130,
+          150,
+          170,
+          190,
+          210
+        ],
+        "Large": [
+          130,
+          150,
+          170,
+          190,
+          210,
+          230
+        ],
+        "Medium": [
+          150,
+          170,
+          190,
+          210,
+          230,
+          250
+        ],
+        "Small": [
+          170,
+          190,
+          210,
+          230,
+          250,
+          270
+        ],
+        "Extra Small": [
+          190,
+          210,
+          230,
+          250,
+          270,
+          290
+        ]
       },
-      "estimatedPacks": { "Jumbo": 2, "Large": 3, "Medium": 4, "Small": 6, "Extra Small": 8 }
+      "estimatedPacks": {
+        "Jumbo": 2,
+        "Large": 3,
+        "Medium": 4,
+        "Small": 6,
+        "Extra Small": 8
+      }
     },
     {
       "id": "cornrows",
@@ -67,13 +194,54 @@
       "description": "Flat, continuous braids along the scalp.",
       "image": "",
       "laborGrid": {
-        "Jumbo":       [80, 95, 110, 125, 140, 155],
-        "Large":       [95, 110, 125, 140, 155, 170],
-        "Medium":      [110, 125, 140, 155, 170, 185],
-        "Small":       [125, 140, 155, 170, 185, 200],
-        "Extra Small": [140, 155, 170, 185, 200, 215]
+        "Jumbo": [
+          80,
+          95,
+          110,
+          125,
+          140,
+          155
+        ],
+        "Large": [
+          95,
+          110,
+          125,
+          140,
+          155,
+          170
+        ],
+        "Medium": [
+          110,
+          125,
+          140,
+          155,
+          170,
+          185
+        ],
+        "Small": [
+          125,
+          140,
+          155,
+          170,
+          185,
+          200
+        ],
+        "Extra Small": [
+          140,
+          155,
+          170,
+          185,
+          200,
+          215
+        ]
       },
-      "estimatedPacks": { "Jumbo": 1, "Large": 2, "Medium": 2, "Small": 3, "Extra Small": 4 }
+      "estimatedPacks": {
+        "Jumbo": 1,
+        "Large": 2,
+        "Medium": 2,
+        "Small": 3,
+        "Extra Small": 4
+      }
     },
     {
       "id": "twists",
@@ -81,34 +249,172 @@
       "description": "Soft, two-strand twisted styles.",
       "image": "",
       "laborGrid": {
-        "Jumbo":       [130, 150, 170, 190, 210, 230],
-        "Large":       [150, 170, 190, 210, 230, 250],
-        "Medium":      [170, 190, 210, 230, 250, 270],
-        "Small":       [190, 210, 230, 250, 270, 290],
-        "Extra Small": [210, 230, 250, 270, 290, 310]
+        "Jumbo": [
+          130,
+          150,
+          170,
+          190,
+          210,
+          230
+        ],
+        "Large": [
+          150,
+          170,
+          190,
+          210,
+          230,
+          250
+        ],
+        "Medium": [
+          170,
+          190,
+          210,
+          230,
+          250,
+          270
+        ],
+        "Small": [
+          190,
+          210,
+          230,
+          250,
+          270,
+          290
+        ],
+        "Extra Small": [
+          210,
+          230,
+          250,
+          270,
+          290,
+          310
+        ]
       },
-      "estimatedPacks": { "Jumbo": 3, "Large": 4, "Medium": 5, "Small": 6, "Extra Small": 8 }
+      "estimatedPacks": {
+        "Jumbo": 3,
+        "Large": 4,
+        "Medium": 5,
+        "Small": 6,
+        "Extra Small": 8
+      }
     }
   ],
-
- "gallery": [
-  { "id": "g1", "kind": "photo", "label": "Knotless · Medium",  "caption": "Knotless Braids", "tone": "violet", "image": "images/gallery/knotless-medium.jpg" },
-  { "id": "g2", "kind": "video", "label": "Passion Twists",     "caption": "Passion Twists",  "tone": "gold",   "image": "images/gallery/passion-twists.jpg" },
-  { "id": "g3", "kind": "photo", "label": "Box Braids · Small", "caption": "Box Braids",      "tone": "plum",   "image": "images/gallery/box-braids-small.jpg" },
-  { "id": "g4", "kind": "photo", "label": "Cornrows · Jumbo",   "caption": "Cornrows",        "tone": "rose",   "image": "images/gallery/cornrows-jumbo.jpg" },
-  { "id": "g5", "kind": "video", "label": "The Studio",         "caption": "Our Space",       "tone": "violet", "image": "images/gallery/studio.jpg" },
-  { "id": "g6", "kind": "photo", "label": "Meet the Braiders",  "caption": "Our Team",        "tone": "gold",   "image": "images/gallery/team-preview.jpg" },
-  { "id": "g7", "kind": "photo", "label": "Knotless · Jumbo",   "caption": "Knotless Braids", "tone": "plum",   "image": "images/gallery/knotless-jumbo.jpg" },
-  { "id": "g8", "kind": "video", "label": "Behind the Chair",   "caption": "Studio Moments",  "tone": "rose",   "image": "images/gallery/behind-chair.jpg" }
-],
-
- "team": [
-  { "id": "amina", "name": "Amina", "role": "Master Braider",      "specialties": ["Knotless", "Twists"],     "initials": "AM", "bio": "10+ years of knotless and protective styling.", "image": "images/team/amina.jpg" },
-  { "id": "grace", "name": "Grace", "role": "Senior Braider",      "specialties": ["Box Braids", "Cornrows"], "initials": "GR", "bio": "Precision cornrows and classic box braids.",     "image": "images/team/grace.jpg" },
-  { "id": "fatou", "name": "Fatou", "role": "Braiding Specialist", "specialties": ["Knotless", "Cornrows"],   "initials": "FA", "bio": "Gentle tension, flawless partings.",             "image": "images/team/fatou.jpg" },
-  { "id": "nadia", "name": "Nadia", "role": "Style Consultant",    "specialties": ["Consultations", "Color"], "initials": "NA", "bio": "Helps clients choose length, size, and hair.",   "image": "images/team/nadia.jpg" }
-],
-
+  "gallery": [
+    {
+      "id": "g1",
+      "kind": "photo",
+      "label": "Knotless ? Medium",
+      "caption": "Knotless Braids",
+      "tone": "violet",
+      "image": "images/gallery/knotless-medium.jpg"
+    },
+    {
+      "id": "g2",
+      "kind": "video",
+      "label": "Passion Twists",
+      "caption": "Passion Twists",
+      "tone": "gold",
+      "image": "images/gallery/passion-twists.jpg"
+    },
+    {
+      "id": "g3",
+      "kind": "photo",
+      "label": "Box Braids ? Small",
+      "caption": "Box Braids",
+      "tone": "plum",
+      "image": "images/gallery/box-braids-small.jpg"
+    },
+    {
+      "id": "g4",
+      "kind": "photo",
+      "label": "Cornrows ? Jumbo",
+      "caption": "Cornrows",
+      "tone": "rose",
+      "image": "images/gallery/cornrows-jumbo.jpg"
+    },
+    {
+      "id": "g5",
+      "kind": "video",
+      "label": "The Studio",
+      "caption": "Our Space",
+      "tone": "violet",
+      "image": "images/gallery/studio.jpg"
+    },
+    {
+      "id": "g6",
+      "kind": "photo",
+      "label": "Meet the Braiders",
+      "caption": "Our Team",
+      "tone": "gold",
+      "image": "images/gallery/team-preview.jpg"
+    },
+    {
+      "id": "g7",
+      "kind": "photo",
+      "label": "Knotless ? Jumbo",
+      "caption": "Knotless Braids",
+      "tone": "plum",
+      "image": "images/gallery/knotless-jumbo.jpg"
+    },
+    {
+      "id": "g8",
+      "kind": "video",
+      "label": "Behind the Chair",
+      "caption": "Studio Moments",
+      "tone": "rose",
+      "image": "images/gallery/behind-chair.jpg"
+    }
+  ],
+  "team": [
+    {
+      "id": "amina",
+      "name": "Amina",
+      "role": "Master Braider",
+      "specialties": [
+        "Knotless",
+        "Twists"
+      ],
+      "initials": "AM",
+      "bio": "10+ years of knotless and protective styling.",
+      "image": "images/team/amina.jpg"
+    },
+    {
+      "id": "grace",
+      "name": "Grace",
+      "role": "Senior Braider",
+      "specialties": [
+        "Box Braids",
+        "Cornrows"
+      ],
+      "initials": "GR",
+      "bio": "Precision cornrows and classic box braids.",
+      "image": "images/team/grace.jpg"
+    },
+    {
+      "id": "fatou",
+      "name": "Fatou",
+      "role": "Braiding Specialist",
+      "specialties": [
+        "Knotless",
+        "Cornrows"
+      ],
+      "initials": "FA",
+      "bio": "Gentle tension, flawless partings.",
+      "image": "images/team/fatou.jpg"
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia",
+      "role": "Style Consultant",
+      "specialties": [
+        "Consultations",
+        "Color"
+      ],
+      "initials": "NA",
+      "bio": "Helps clients choose length, size, and hair.",
+      "image": "images/team/nadia.jpg"
+    }
+  ],
   "announcements": [
     {
       "id": "promo-1",
