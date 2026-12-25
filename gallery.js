@@ -5,15 +5,19 @@ async function initGallery() {
     const data = await res.json();
 
     const tileHTML = (item) => {
-      const isVideo = item.kind === "video";
-      return `
-        <article class="tile" data-tone="${item.tone || 'violet'}">
-          ${isVideo ? `<span class="tile-play">▶</span>` : ""}
-          <span class="tile-badge">${isVideo ? "Video" : "Photo"}</span>
-          <span class="tile-label">${item.label || ""}</span>
-          <span class="tile-caption">${item.caption || ""}</span>
-        </article>`;
-    };
+  const isVideo = item.kind === "video";
+  const imgTag = item.image
+    ? `<img src="${item.image}?v=${Date.now()}" alt="${item.caption}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1;" onerror="this.style.display='none';" />`
+    : "";
+  return `
+    <article class="tile" data-tone="${item.tone || 'violet'}">
+      ${imgTag}
+      ${isVideo ? `<span class="tile-play">▶</span>` : ""}
+      <span class="tile-badge">${isVideo ? "Video" : "Photo"}</span>
+      <span class="tile-label">${item.label || ""}</span>
+      <span class="tile-caption">${item.caption || ""}</span>
+    </article>`;
+};
 
     const html = data.gallery.map(tileHTML).join("");
     
