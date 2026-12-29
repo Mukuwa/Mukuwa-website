@@ -24,7 +24,38 @@ function isAllowedEmbedUrl(url) {
     });
   } catch { return false; }
 }
-
+function openVideoModal(embedUrl) {
+  const normalized = normalizeEmbedUrl(embedUrl);
+  if (!normalized || !isAllowedEmbedUrl(normalized)) {
+    alert("This video cannot be played here.");
+    return;
+  }
+  const modal = document.getElementById("videoModal");
+  const iframe = document.getElementById("videoModalIframe");
+  iframe.src = normalized;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeVideoModal() {
+  const modal = document.getElementById("videoModal");
+  const iframe = document.getElementById("videoModalIframe");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  iframe.src = ""; // stop playback
+  document.body.style.overflow = "";
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("videoModal");
+  const closeBtn = document.getElementById("videoModalClose");
+  if (closeBtn) closeBtn.onclick = closeVideoModal;
+  if (modal) modal.addEventListener("click", (e) => {
+    if (e.target.id === "videoModal") closeVideoModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (modal && modal.classList.contains("open") && e.key === "Escape") closeVideoModal();
+  });
+});
 function normalizeEmbedUrl(raw) {
   if (!raw) return "";
   const s = String(raw).trim();
