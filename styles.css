@@ -1553,3 +1553,19 @@
 @media (max-width: 640px) {
   .video-modal-close { top: 12px; right: 12px; width: 40px; height: 40px; }
 }
+/* Logo image in header */
+.logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 6px rgba(14,11,17,.15);
+}
+
+@media (max-width: 640px) {
+  .logo-img {
+    width: 36px;
+    height: 36px;
+  }
+}
