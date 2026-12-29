@@ -195,7 +195,11 @@
   flex-shrink: 0;
 }
 
-.marquee:hover .marquee-track { animation-play-state: paused; }
+
+
+.marquee:hover .marquee-track ,
+.marquee:active .marquee-track,
+.marquee:focus-within .marquee-track {animation-play-state: paused;}
   @keyframes scroll {
     from { transform: translateX(0); }
     to   { transform: translateX(-100%); }
@@ -220,6 +224,8 @@
     content: ""; position: absolute; inset: 0; z-index: -1;
     background-size: 22px 22px;
   }
+
+
   .tile::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(180deg, transparent 35%, rgba(14,11,17,.72) 100%);
