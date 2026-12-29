@@ -12,7 +12,7 @@ function getImageSrc(item) {
 }
 
 /* ---------- Render tiles ---------- */
-function tileHTML(item, idx, context) {
+/*function tileHTML(item, idx, context) {
   const isVideo = item.kind === "video";
   const imgSrc = getImageSrc(item);
   const imgTag = imgSrc
@@ -37,8 +37,45 @@ function tileHTML(item, idx, context) {
       <span class="tile-label" style="z-index:2;">${item.label || ""}</span>
       <span class="tile-caption" style="z-index:2;">${item.caption || ""}</span>
     </article>`;
-}
+}*/
+function tileHTML(item, idx, context) {
+  const isVideo = item.kind === "video";
+  const hasEmbed = isVideo && item.embedUrl && isAllowedEmbedUrl(normalizeEmbedUrl(item.embedUrl));
+  const imgSrc = item.image
+    ? `${item.image}${item.image.includes("?") ? "&" : "?"}v=${Date.now()}`
+    : "";
 
+  const imgTag = imgSrc
+    ? `<img src="${imgSrc}" alt="${item.caption || item.label || ''}"
+            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none;"
+            onerror="this.style.display='none';" />`
+    : "";
+
+  const overlay = `<div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, rgba(14,11,17,.72) 100%); z-index:1; pointer-events:none;"></div>`;
+
+  const playBadge = hasEmbed
+    ? `<span class="tile-play" style="z-index:2; pointer-events:none;">▶</span>`
+    : "";
+
+  const clickable = (isVideo && hasEmbed)
+    ? `onclick="openVideoModal('${String(item.embedUrl).replace(/'/g, "\\'")}')" style="cursor:pointer;"`
+    : (imgSrc
+       ? `onclick="openGalleryLightbox(${idx})" style="cursor:zoom-in;"`
+       : "");
+
+  const extraStyle = context === "grid" ? "width:100%; height:340px; border-radius:0;" : "";
+
+  return `
+    <article class="tile" data-tone="${item.tone || 'violet'}"
+             style="position:relative; ${extraStyle}" ${clickable}>
+      ${imgTag}
+      ${overlay}
+      ${playBadge}
+      <span class="tile-badge" style="z-index:2;">${isVideo ? "Video" : "Photo"}</span>
+      <span class="tile-label" style="z-index:2;">${item.label || ""}</span>
+      <span class="tile-caption" style="z-index:2;">${item.caption || ""}</span>
+    </article>`;
+}
 /* ---------- Load + populate ---------- */
 async function initGallery() {
   try {
