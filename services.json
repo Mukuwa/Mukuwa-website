@@ -299,71 +299,22 @@
       }
     }
   ],
-  "gallery": [
-    {
-      "id": "g1",
-      "kind": "photo",
-      "label": "Knotless ? Medium",
-      "caption": "Knotless Braids",
-      "tone": "violet",
-      "image": "images/gallery/g1-1798201368178.png"
-    },
-    {
-      "id": "g2",
-      "kind": "video",
-      "label": "Passion Twists",
-      "caption": "Passion Twists",
-      "tone": "gold",
-      "image": "images/gallery/passion-twists.jpg"
-    },
-    {
-      "id": "g3",
-      "kind": "photo",
-      "label": "Box Braids ? Small",
-      "caption": "Box Braids",
-      "tone": "plum",
-      "image": "images/gallery/box-braids-small.jpg"
-    },
-    {
-      "id": "g4",
-      "kind": "photo",
-      "label": "Cornrows ? Jumbo",
-      "caption": "Cornrows",
-      "tone": "rose",
-      "image": "images/gallery/cornrows-jumbo.jpg"
-    },
-    {
-      "id": "g5",
-      "kind": "video",
-      "label": "The Studio",
-      "caption": "Our Space",
-      "tone": "violet",
-      "image": "images/gallery/studio.jpg"
-    },
-    {
-      "id": "g6",
-      "kind": "photo",
-      "label": "Meet the Braiders",
-      "caption": "Our Team",
-      "tone": "gold",
-      "image": "images/gallery/team-preview.jpg"
-    },
-    {
-      "id": "g7",
-      "kind": "photo",
-      "label": "Knotless ? Jumbo",
-      "caption": "Knotless Braids",
-      "tone": "plum",
-      "image": "images/gallery/knotless-jumbo.jpg"
-    },
-    {
-      "id": "g8",
-      "kind": "video",
-      "label": "Behind the Chair",
-      "caption": "Studio Moments",
-      "tone": "rose",
-      "image": "images/gallery/behind-chair.jpg"
-    }
+
+   "gallery": [
+  { "id": "g1", "kind": "photo", "label": "Knotless · Medium", "caption": "Knotless Braids", "tone": "violet", "image": "images/gallery/g1-1798201368178.png" },
+  { "id": "g2", "kind": "video", "label": "Passion Twists", "caption": "Passion Twists", "tone": "gold",
+    "image": "images/gallery/g2-poster.jpg",
+    "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+  { "id": "g3", "kind": "photo", "label": "Box Braids · Small", "caption": "Box Braids", "tone": "plum", "image": "images/gallery/g3.jpg" },
+  { "id": "g4", "kind": "photo", "label": "Cornrows · Jumbo", "caption": "Cornrows", "tone": "rose", "image": "images/gallery/g4.jpg" },
+  { "id": "g5", "kind": "video", "label": "The Studio", "caption": "Our Space", "tone": "violet",
+    "image": "images/gallery/g5-poster.jpg",
+    "embedUrl": "https://player.vimeo.com/video/76979871" },
+  { "id": "g6", "kind": "photo", "label": "Meet the Braiders", "caption": "Our Team", "tone": "gold", "image": "images/gallery/g6.jpg" },
+  { "id": "g7", "kind": "photo", "label": "Knotless · Jumbo", "caption": "Knotless Braids", "tone": "plum", "image": "images/gallery/g7.jpg" },
+  { "id": "g8", "kind": "video", "label": "Behind the Chair", "caption": "Studio Moments", "tone": "rose",
+    "image": "images/gallery/g8-poster.jpg",
+    "embedUrl": "https://www.instagram.com/p/Cxxxxxxxxxx/embed" }
   ],
   "team": [
     {
