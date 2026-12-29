@@ -1593,3 +1593,6 @@
   .logo-word { font-size: 1rem; }
   .logo-sub  { font-size: .55rem; letter-spacing: .12em; }
 }
+@media (max-width: 420px) {
+  .logo-sub { display: none; }
+}
