@@ -1569,3 +1569,27 @@
     height: 36px;
   }
 }
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.logo-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  color: var(--purple-deep);
+}
+.logo-sub {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 2px;
+}
+@media (max-width: 640px) {
+  .logo-word { font-size: 1rem; }
+  .logo-sub  { font-size: .55rem; letter-spacing: .12em; }
+}
