@@ -414,6 +414,30 @@ function renderPhotoLists() {
       </label>
     </div>
   `).join("");
+
+
+   gallery.innerHTML = (servicesCache.gallery || []).map(g => `
+  <div class="photo-item" data-id="${g.id}" data-folder="gallery">
+    <div class="photo-thumb">
+      ${g.image ? `<img src="${g.image}?v=${Date.now()}" alt="${g.caption}">` : `<span>${g.caption}</span>`}
+    </div>
+    <div class="photo-info">
+      <strong>${g.caption}</strong>
+      <span>${g.image || "No image yet"}</span>
+      <label style="display:block; margin-top:8px; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--purple); font-weight:700;">
+        Video embed URL (YouTube, Vimeo, Cloudflare Stream, Instagram, Facebook, TikTok)
+        <input type="text" class="video-embed-input" data-id="${g.id}"
+               value="${g.embedUrl || ''}" placeholder="https://www.youtube.com/watch?v=..."
+               style="width:100%; padding:8px 10px; border:1.5px solid var(--border); border-radius:8px; font-size:.9rem; margin-top:4px;" />
+      </label>
+      <button class="mini-btn video-save-btn" data-id="${g.id}" style="margin-top:6px;">Save video embed</button>
+    </div>
+    <label class="btn btn--gold photo-btn">
+      Upload poster / photo
+      <input type="file" accept="image/*" hidden onchange="handlePhotoUpload(this, 'gallery', '${g.id}')" />
+    </label>
+  </div>
+`).join("");
 }
 
 async function handlePhotoUpload(inputEl, folder, itemId) {
