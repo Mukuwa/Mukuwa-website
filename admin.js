@@ -566,7 +566,7 @@ async function loadManual() {
   if (!wrap || wrap.dataset.loaded === "true") return;
   wrap.textContent = "Loading manual…";
   try {
-    const res = await fetch("manual.html?v=" + Date.now());
+    const res = await fetch("manual-content.html?v=" + Date.now());
     if (!res.ok) throw new Error("manual fetch failed");
     const html = await res.text();
     wrap.innerHTML = html;
