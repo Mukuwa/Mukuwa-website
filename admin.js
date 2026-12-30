@@ -550,6 +550,7 @@ function wireTabs() {
         if (t === "team")     renderTeamEditor();
         if (t === "news")     renderNewsEditor();
         if (t === "settings") populateSettings();
+          if (t === "help")     loadManual();
       };
 
       if (!servicesCache) {
@@ -560,7 +561,21 @@ function wireTabs() {
     });
   });
 }
-
+async function loadManual() {
+  const wrap = document.getElementById("helpContent");
+  if (!wrap || wrap.dataset.loaded === "true") return;
+  wrap.textContent = "Loading manual…";
+  try {
+    const res = await fetch("manual.html?v=" + Date.now());
+    if (!res.ok) throw new Error("manual fetch failed");
+    const html = await res.text();
+    wrap.innerHTML = html;
+    wrap.dataset.loaded = "true";
+  } catch (err) {
+    wrap.textContent = "Could not load the manual.";
+    console.error(err);
+  }
+}
 /* ============================================================
    HELPERS
    ============================================================ */
