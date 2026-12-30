@@ -60,6 +60,7 @@
       <button class="admin-tab" data-tab="team">Team</button>
       <button class="admin-tab" data-tab="news">News</button>
       <button class="admin-tab" data-tab="settings">Settings</button>
+      <button class="admin-tab" data-tab="help">Help</button>
     </nav>
 
     <!-- BOOKINGS TAB -->
@@ -159,7 +160,14 @@
         <button id="resetFloorBtn" class="btn btn--gold" style="margin-top:10px;">Unpair All Devices</button>
       </div>
     </div>
-
+<div class="admin-tab-panel" id="tab-help" style="display:none;">
+  <div class="admin-section-head">
+    <h2>User Manual</h2>
+    <button onclick="window.print()" class="btn btn--gold">🖨 Print / Save PDF</button>
+  </div>
+  <div id="helpContent" class="manual-content"></div>
+</div>
+    
   </section>
 
   <script src="admin.js"></script>
