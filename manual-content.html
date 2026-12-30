@@ -1,0 +1,92 @@
+<div class="manual-wrap">
+  <h1>Mukuwa African Hair Braiders<br><span class="manual-sub">Website &amp; Admin User Manual</span></h1>
+  <p class="manual-muted">Version 1.0 · Live at <strong>www.mukuwa.com</strong> · San Diego, CA</p>
+
+  <div class="manual-callout">
+    <strong>Quick Links</strong><br>
+    Main website: <code>https://www.mukuwa.com</code><br>
+    Admin dashboard: <code>https://www.mukuwa.com/admin.html</code><br>
+    Salon Queue screen: <code>https://www.mukuwa.com/queue.html</code><br>
+    Booking page: <code>https://www.mukuwa.com/calendar.html</code>
+  </div>
+
+  <h2>1. Overview of the System</h2>
+  <p>The Mukuwa website is your digital storefront and daily receptionist. It shows clients your styles and pricing, accepts appointment requests into your Google Sheet, displays today's queue on a salon screen (no client names), and gives you an Admin Dashboard.</p>
+
+  <h2>2. For Clients — How Booking Works</h2>
+  <ol>
+    <li>Client visits <code>mukuwa.com</code> and browses styles.</li>
+    <li>On the homepage, she picks Style, Length, Size, and Hair Type on the Master Pricing Grid.</li>
+    <li>She clicks <strong>Book this price</strong> to reach the Booking form (pre-filled).</li>
+    <li>She picks a date (Saturdays closed, Sundays open, past days blocked) and a time (08:00–22:00), enters her details, completes the security check.</li>
+    <li>She submits. The request goes to your Google Sheet as <em>Pending</em>.</li>
+    <li>Payment is in person at the salon.</li>
+  </ol>
+
+  <h2>3. Owner Admin Dashboard (<code>/admin.html</code>)</h2>
+  <h3>3.1 Unlocking</h3>
+  <p>Enter your private admin key on the key gate to unlock. The key is remembered on that device unless you click <strong>Lock</strong>.</p>
+  <h3>3.2 Bookings Tab</h3>
+  <ul>
+    <li>Filters: Today, Upcoming, This Week, All, or a custom date range.</li>
+    <li>Each card shows name, date/time, service, hair, phone, email.</li>
+    <li>Edit Status (Pending / Approved / In Progress / Done / Cancelled) and assign a Braider.</li>
+    <li>Changes save to the Sheet immediately; the list auto-refreshes every 30s.</li>
+  </ul>
+  <h3>3.3 Styles &amp; Pricing Tab</h3>
+  <p>Edit names, descriptions, and the full 6×5 labor grid. Click <strong>Save Styles</strong> to push changes live in ~30s.</p>
+  <h3>3.4 Photos Tab</h3>
+  <ul>
+    <li>Upload Gallery images (under 4 MB) — saved to <code>images/gallery/</code>.</li>
+    <li>Upload Team photos — saved to <code>images/team/</code>.</li>
+    <li>Paste public video embed URLs (YouTube, Vimeo, Cloudflare Stream, Instagram, Facebook, TikTok) and click <strong>Save video embed</strong>.</li>
+  </ul>
+  <h3>3.5 Team Tab</h3>
+  <p>Edit each braider's name, role, bio, specialties, and image path, then save.</p>
+  <h3>3.6 News Tab</h3>
+  <p>Create/edit announcements. Mark <strong>Active</strong> + <strong>Featured</strong> to display on the homepage banner.</p>
+  <h3>3.7 Settings Tab</h3>
+  <p>Update the length chart image path, view paired Floor devices, or <strong>Unpair All Devices</strong>.</p>
+
+  <h2>4. Salon Queue &amp; Floor Mode (<code>/queue.html</code>)</h2>
+  <p>The queue screen shows Queue # (A01, A02…), Service (Style · Size · Length), Time, Braider, and Status. It hides client names, phone, and email.</p>
+  <p>Braiders tap <strong>Floor Mode</strong>, enter the shared PIN once to pair the device, then use <strong>Start / Done / Cancel</strong> buttons. Updates only allowed 06:00–23:00 San Diego time. Use <strong>Reset Floor Devices</strong> in Admin to revoke any time.</p>
+
+  <h2>5. Google Sheet Columns</h2>
+  <table>
+    <thead><tr><th>Col</th><th>Header</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Timestamp</td><td>When the request arrived</td></tr>
+      <tr><td>B</td><td>Name</td><td>Client full name</td></tr>
+      <tr><td>C</td><td>Email</td><td>Client email</td></tr>
+      <tr><td>D</td><td>Phone</td><td>Client phone</td></tr>
+      <tr><td>E</td><td>Date</td><td>Requested date</td></tr>
+      <tr><td>F</td><td>Time</td><td>Requested time</td></tr>
+      <tr><td>G</td><td>Style</td><td>Selected style ID</td></tr>
+      <tr><td>H</td><td>Length</td><td>Neck → Ankle</td></tr>
+      <tr><td>I</td><td>Size</td><td>Jumbo → Extra Small</td></tr>
+      <tr><td>J</td><td>Hair Option</td><td>own / straight / curly</td></tr>
+      <tr><td>K</td><td>Status</td><td>Pending by default</td></tr>
+      <tr><td>L</td><td>Braider</td><td>Assigned braider</td></tr>
+      <tr><td>M</td><td>Device ID</td><td>Audit: paired device</td></tr>
+      <tr><td>N</td><td>Updated At</td><td>Audit: last status change</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Pricing &amp; Hair Rules</h2>
+  <ul>
+    <li>Labor only in base price.</li>
+    <li>Bring My Own Hair: $0.</li>
+    <li>Straight braiding hair: +$25 flat.</li>
+    <li>Curly hair: +$10/pack short (Neck–Bra Strap), +$12/pack long (Waist–Ankle).</li>
+  </ul>
+
+  <h2>7. Quick Troubleshooting</h2>
+  <ul>
+    <li><strong>Admin asks for key every time:</strong> avoid incognito; check browser settings.</li>
+    <li><strong>Braider can't update:</strong> confirm open hours and paired Floor Mode.</li>
+    <li><strong>Uploaded photo not showing:</strong> wait ~30s and hard-refresh.</li>
+    <li><strong>Video won't play:</strong> ensure the URL is a public post (not shortened).</li>
+    <li><strong>Duplicate date blocked:</strong> check Bookings tab for existing phone+date.</li>
+  </ul>
+</div>
