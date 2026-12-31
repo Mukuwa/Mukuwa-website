@@ -837,6 +837,8 @@
   flex-direction: column;
   gap: 8px;
   margin-bottom: 20px;
+   align-items: stretch;
+  width: 100%;
 }
 
 .form-group label {
@@ -846,6 +848,7 @@
 }
 
 .form-group input[type="text"],
+.form-group input[type="email"],
 .form-group input[type="tel"],
 .form-group input[type="date"],
 .form-group select {
