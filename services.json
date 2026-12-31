@@ -7,42 +7,40 @@
     "phone": "(619) 577-6392",
     "instagram": "@mukuwa"
   },
-
   "lengthChart": {
-  "image": "images/length-chart.png",
-  "alt": "Mukuwa Braiding Length Chart — Neck to Ankle",
-  "caption": "Length Chart — Neck to Ankle"
-},
-"ratingSummary": {
-  "source": "Google",
-  "average": 4.9,
-  "count": 42,
-  "profileUrl": "https://g.page/r/REPLACE_WITH_YOUR_GOOGLE_PROFILE_LINK"
-},
-"testimonials": [
-  {
-    "id": "t1",
-    "name": "Jasmine M.",
-    "rating": 5,
-    "quote": "Amina took her time and my knotless braids looked perfect for weeks. Booking was so easy.",
-    "date": "2026-01-12"
+    "image": "images/length-chart.png",
+    "alt": "Mukuwa Braiding Length Chart ? Neck to Ankle",
+    "caption": "Length Chart ? Neck to Ankle"
   },
-  {
-    "id": "t2",
-    "name": "Tasha R.",
-    "rating": 5,
-    "quote": "Honest labor-only pricing and no surprises. This is my go-to braiding salon in San Diego.",
-    "date": "2026-02-03"
+  "ratingSummary": {
+    "source": "Google",
+    "average": 4.9,
+    "count": 42,
+    "profileUrl": "https://g.page/r/REPLACE_WITH_YOUR_GOOGLE_PROFILE_LINK"
   },
-  {
-    "id": "t3",
-    "name": "Nicole B.",
-    "rating": 5,
-    "quote": "Clean salon, gentle tension, and the braiders really listen to what you want. Highly recommend.",
-    "date": "2026-02-18"
-  }
-],
-  
+  "testimonials": [
+    {
+      "id": "t1",
+      "name": "Jasmine M.",
+      "rating": 5,
+      "quote": "Amina took her time and my knotless braids looked perfect for weeks. Booking was so easy.",
+      "date": "2026-01-12"
+    },
+    {
+      "id": "t2",
+      "name": "Tasha R.",
+      "rating": 5,
+      "quote": "Honest labor-only pricing and no surprises. This is my go-to braiding salon in San Diego.",
+      "date": "2026-02-03"
+    },
+    {
+      "id": "t3",
+      "name": "Nicole B.",
+      "rating": 5,
+      "quote": "Clean salon, gentle tension, and the braiders really listen to what you want. Highly recommend.",
+      "date": "2026-02-18"
+    }
+  ],
   "lengths": [
     "Neck",
     "Shoulder",
@@ -51,7 +49,6 @@
     "Hip",
     "Ankle"
   ],
-
   "sizes": [
     "Jumbo",
     "Large",
@@ -331,22 +328,74 @@
       }
     }
   ],
-
-   "gallery": [
-  { "id": "g1", "kind": "photo", "label": "Knotless · Medium", "caption": "Knotless Braids", "tone": "violet", "image": "images/gallery/g1-1798201368178.png" },
-  { "id": "g2", "kind": "video", "label": "Passion Twists", "caption": "Passion Twists", "tone": "gold",
-    "image": "images/gallery/g2-poster.jpg",
-    "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ" },
-  { "id": "g3", "kind": "photo", "label": "Box Braids · Small", "caption": "Box Braids", "tone": "plum", "image": "images/gallery/g3.jpg" },
-  { "id": "g4", "kind": "photo", "label": "Cornrows · Jumbo", "caption": "Cornrows", "tone": "rose", "image": "images/gallery/g4.jpg" },
-  { "id": "g5", "kind": "video", "label": "The Studio", "caption": "Our Space", "tone": "violet",
-    "image": "images/gallery/g5-poster.jpg",
-    "embedUrl": "https://player.vimeo.com/video/76979871" },
-  { "id": "g6", "kind": "photo", "label": "Meet the Braiders", "caption": "Our Team", "tone": "gold", "image": "images/gallery/g6.jpg" },
-  { "id": "g7", "kind": "photo", "label": "Knotless · Jumbo", "caption": "Knotless Braids", "tone": "plum", "image": "images/gallery/g7.jpg" },
-  { "id": "g8", "kind": "video", "label": "Behind the Chair", "caption": "Studio Moments", "tone": "rose",
-    "image": "images/gallery/g8-poster.jpg",
-    "embedUrl": "https://www.instagram.com/p/Cxxxxxxxxxx/embed" }
+  "gallery": [
+    {
+      "id": "g1",
+      "kind": "photo",
+      "label": "Knotless ? Medium",
+      "caption": "Knotless Braids",
+      "tone": "violet",
+      "image": "images/gallery/g1-1798201368178.png"
+    },
+    {
+      "id": "g2",
+      "kind": "video",
+      "label": "Passion Twists",
+      "caption": "Passion Twists",
+      "tone": "gold",
+      "image": "images/gallery/g2-poster.jpg",
+      "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+      "id": "g3",
+      "kind": "photo",
+      "label": "Box Braids ? Small",
+      "caption": "Box Braids",
+      "tone": "plum",
+      "image": "images/gallery/g3.jpg"
+    },
+    {
+      "id": "g4",
+      "kind": "photo",
+      "label": "Cornrows ? Jumbo",
+      "caption": "Cornrows",
+      "tone": "rose",
+      "image": "images/gallery/g4.jpg"
+    },
+    {
+      "id": "g5",
+      "kind": "video",
+      "label": "The Studio",
+      "caption": "Our Space",
+      "tone": "violet",
+      "image": "images/gallery/g5-poster.jpg",
+      "embedUrl": "https://player.vimeo.com/video/76979871"
+    },
+    {
+      "id": "g6",
+      "kind": "photo",
+      "label": "Meet the Braiders",
+      "caption": "Our Team",
+      "tone": "gold",
+      "image": "images/gallery/g6.jpg"
+    },
+    {
+      "id": "g7",
+      "kind": "photo",
+      "label": "Knotless ? Jumbo",
+      "caption": "Knotless Braids",
+      "tone": "plum",
+      "image": "images/gallery/g7.jpg"
+    },
+    {
+      "id": "g8",
+      "kind": "video",
+      "label": "Behind the Chair",
+      "caption": "Studio Moments",
+      "tone": "rose",
+      "image": "images/gallery/g8-poster.jpg",
+      "embedUrl": "https://www.instagram.com/p/Cxxxxxxxxxx/embed"
+    }
   ],
   "team": [
     {
@@ -359,7 +408,7 @@
       ],
       "initials": "AM",
       "bio": "10+ years of knotless and protective styling.",
-      "image": "images/team/amina.jpg"
+      "image": "images/team/amina-1798742563472.jpeg"
     },
     {
       "id": "grace",
