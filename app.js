@@ -19,13 +19,15 @@ async function init() {
 
   // Style/hair/grid/summary are only on services.html now.
   // These guards skip them automatically on the homepage.
+  
   if (document.getElementById("styleSelect"))     renderStyleSelect();
   if (document.getElementById("hairOptions"))     renderHairOptions();
   if (document.getElementById("pricingGrid"))     renderGrid();
   if (document.getElementById("summary"))         updateSummary();
 
   // Homepage renderers
- // if (document.getElementById("lengthChartWrap")) renderLengthChart();
+
+  if (document.getElementById("lengthChartWrap")) renderLengthChart();
   if (document.getElementById("teamGrid"))        renderTeam();
   if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
   if (document.getElementById("ratingCard"))      renderRating();
