@@ -120,11 +120,14 @@ function renderBookings() {
         <label>
           <span>Braider</span>
           <select class="braider-select" data-row="${b.row}">
-            <option value="" ${!b.braider ? "selected" : ""}>Unassigned</option>
-            ${BRAIDER_OPTIONS.filter(Boolean).map(name => `
-              <option value="${name}" ${b.braider === name ? "selected" : ""}>${name}</option>
-            `).join("")}
-          </select>
+  <option value="" ${!b.braider ? "selected" : ""}>Unassigned</option>
+  ${getBraiderNames().map(name => `
+    <option value="${name}" ${b.braider === name ? "selected" : ""}>${name}</option>
+  `).join("")}
+  ${b.braider && !getBraiderNames().includes(b.braider) 
+    ? `<option value="${b.braider}" selected>${b.braider} (former)</option>` 
+    : ""}
+</select>
         </label>
       </div>
     </article>
@@ -642,12 +645,14 @@ document.addEventListener("DOMContentLoaded", () => {
   wireTabs();
 
   const savedKey = localStorage.getItem(STORAGE_KEY);
-  if (savedKey) {
-    adminState.key = savedKey;
-    showPanel();
+    if (savedKey) {
+  adminState.key = savedKey;
+  showPanel();
+  loadServicesFromGithub().then(() => {
     loadBookings();
     startAutoRefresh();
-  } else {
+  });
+} else {
     showGate();
   }
 
