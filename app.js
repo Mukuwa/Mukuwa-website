@@ -25,13 +25,34 @@ async function init() {
   if (document.getElementById("summary"))         updateSummary();
 
   // Homepage renderers
-  if (document.getElementById("lengthChartWrap")) renderLengthChart();
+ // if (document.getElementById("lengthChartWrap")) renderLengthChart();
   if (document.getElementById("teamGrid"))        renderTeam();
   if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
   if (document.getElementById("ratingCard"))      renderRating();
   if (document.getElementById("testimonialsGrid")) renderTestimonials();
 }
-
+function openLightbox(i) {
+  lbIndex = i;
+  showLightboxImage();
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "grid";
+  if (next) next.style.display = "grid";
+  const lb = document.getElementById("lightbox");
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "grid";
+  if (next) next.style.display = "grid";
+}
 /*async function init() {
   try {
     const res = await fetch("services.json?v=" + Date.now());
@@ -311,5 +332,96 @@ function openChartLightbox(src, caption) {
   lb.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
+/* ============================================================
+   SIZE HEAD MAPS + CHART LIGHTBOX
+   ============================================================ */
+
+const lbImages = [
+  { label: "Jumbo",       src: "images/jumbo.png" },
+  { label: "Large",       src: "images/large.png" },
+  { label: "Medium",      src: "images/medium.png" },
+  { label: "Small",       src: "images/small.png" },
+  { label: "Extra Small", src: "images/extra-small.png" }
+];
+let lbIndex = 0;
+
+function openLightbox(i) {
+  lbIndex = i;
+  showLightboxImage();
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "grid";
+  if (next) next.style.display = "grid";
+  const lb = document.getElementById("lightbox");
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "grid";
+  if (next) next.style.display = "grid";
+}
+
+function showLightboxImage() {
+  const item = lbImages[lbIndex];
+  const img = document.getElementById("lightboxImg");
+  const cap = document.getElementById("lightboxCaption");
+  if (!item || !img || !cap) return;
+  img.src = item.src;
+  img.alt = item.label + " head map";
+  img.style.display = "block";
+  cap.textContent = item.label;
+}
+
+function stepLightbox(dir) {
+  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+  showLightboxImage();
+}
+
+function openChartLightbox(src, caption) {
+  const lb = document.getElementById("lightbox");
+  const img = document.getElementById("lightboxImg");
+  const cap = document.getElementById("lightboxCaption");
+  if (!lb || !img || !cap) return;
+  img.src = src;
+  img.alt = caption;
+  img.style.display = "block";
+  cap.textContent = caption;
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "none";
+  if (next) next.style.display = "none";
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+/* Wire lightbox controls once the page is ready */
+document.addEventListener("DOMContentLoaded", () => {
+  const closeBtn = document.getElementById("lightboxClose");
+  const prevBtn  = document.getElementById("lightboxPrev");
+  const nextBtn  = document.getElementById("lightboxNext");
+  const lb = document.getElementById("lightbox");
+
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  if (prevBtn)  prevBtn.addEventListener("click", () => stepLightbox(-1));
+  if (nextBtn)  nextBtn.addEventListener("click", () => stepLightbox(1));
+  if (lb) lb.addEventListener("click", (e) => {
+    if (e.target.id === "lightbox") closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lb || !lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+});
 
 init();
