@@ -286,7 +286,7 @@ function removeStyle(idx) {
   renderStylesEditor();
 }
 
-async function saveStyles() {
+/*async function saveStyles() {
   const styles = collectStyles();
   const res = await fetch(SCRIPT_URL, {
     method: "POST",
@@ -295,7 +295,7 @@ async function saveStyles() {
   });
   const data = await res.json();
   alert(data.result === "success" ? "Styles saved." : (data.message || "Save failed."));
-}
+}*/
 
 /* ============================================================
    TEAM EDITOR
@@ -339,6 +339,7 @@ async function saveTeam() {
   if (data.result === "success") {
     alert("Team saved. Cloudflare will redeploy in ~30s.");
     await loadServicesFromGithub(); // refresh admin's in-memory copy + re-render
+     loadBookings();                 // re-render Bookings so the Braider dropdown updates
   } else {
     alert(data.message || "Save failed.");
   }
