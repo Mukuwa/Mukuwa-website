@@ -330,9 +330,45 @@ async function saveTeam() {
     headers: { "Content-Type": "text/plain;charset=utf-8" }
   });
   const data = await res.json();
-  alert(data.result === "success" ? "Team saved." : (data.message || "Save failed."));
+  if (data.result === "success") {
+    alert("Team saved. Cloudflare will redeploy in ~30s.");
+    await loadServicesFromGithub(); // refresh admin's in-memory copy + re-render
+  } else {
+    alert(data.message || "Save failed.");
+  }
 }
 
+async function saveStyles() {
+  const styles = collectStyles();
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminSaveStyles", key: adminState.key, styles }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  if (data.result === "success") {
+    alert("Styles saved. Cloudflare will redeploy in ~30s.");
+    await loadServicesFromGithub();
+  } else {
+    alert(data.message || "Save failed.");
+  }
+}
+
+async function saveNews() {
+  const announcements = collectNews();
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "adminSaveAnnouncements", key: adminState.key, announcements }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" }
+  });
+  const data = await res.json();
+  if (data.result === "success") {
+    alert("Announcements saved. Cloudflare will redeploy in ~30s.");
+    await loadServicesFromGithub();
+  } else {
+    alert(data.message || "Save failed.");
+  }
+}
 /* ============================================================
    NEWS EDITOR
    ============================================================ */
@@ -364,7 +400,7 @@ function collectNews() {
   });
 }
 
-async function saveNews() {
+/*async function saveNews() {
   const announcements = collectNews();
   const res = await fetch(SCRIPT_URL, {
     method: "POST",
@@ -374,7 +410,7 @@ async function saveNews() {
   const data = await res.json();
   alert(data.result === "success" ? "Announcements saved." : (data.message || "Save failed."));
 }
-
+*/
 /* ============================================================
    PHOTO LISTS + UPLOAD
    ============================================================ */
