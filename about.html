@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Mukuwa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Mukuwa logo" class="logo-img" />
+        <span class="logo-text">
+          <span class="logo-word">Mukuwa</span>
+          <span class="logo-sub">African Hair Braiders</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="team.html">Team</a>
+        <a href="about.html" class="active">About</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html" class="nav-cta">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 80px 0 40px; text-align: center;">
+    <div class="container">
+      <span class="hero-eyebrow">About Us</span>
+      <h1 class="hero-title">Our story.</h1>
+      <p class="hero-sub" style="margin: 0 auto;">
+        Master braiding, honest pricing, and a welcoming space in San Diego.
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding: 20px 0 60px; max-width: 820px;">
+    <article class="card" style="padding: 32px 24px; line-height: 1.7;">
+      <h2 style="color: var(--purple-deep); margin-bottom: 12px;">Who we are</h2>
+      <p>
+        Mukuwa African Hair Braiders is a San Diego salon dedicated to protective styling, clean craftsmanship,
+        and gentle tension. Our master braiders bring years of experience with knotless braids, box braids,
+        cornrows, and twists.
+      </p>
+      <p style="margin-top: 12px;">
+        We believe pricing should be transparent. That’s why our Master Pricing Grid shows <strong>labor only</strong>,
+        with clear flat or per-pack fees for hair if you’d like us to supply it — or bring your own hair for no extra charge.
+      </p>
+
+      <h2 style="color: var(--purple-deep); margin-top: 28px; margin-bottom: 12px;">How we work</h2>
+      <ul style="padding-left: 20px;">
+        <li><strong>Request → confirm:</strong> Book online in under a minute. We review and confirm by text.</li>
+        <li><strong>In-person payment:</strong> Pay at the salon when you arrive.</li>
+        <li><strong>Clear pricing:</strong> Labor in the grid; hair fees flat ($25 straight) or per pack ($10 short / $12 long curly).</li>
+        <li><strong>Gentle on your edges:</strong> Neat, comfortable partings with protective tension.</li>
+      </ul>
+
+      <h2 style="color: var(--purple-deep); margin-top: 28px; margin-bottom: 12px;">Visit us</h2>
+      <p>
+        <strong>Hours:</strong> Mon–Fri + Sun (closed Saturday)<br>
+        <strong>Location:</strong> San Diego, California<br>
+        <strong>Contact:</strong> Call or text us, or book directly online.
+      </p>
+
+      <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="calendar.html" class="btn btn--gold">Book your visit</a>
+        <a href="services.html" class="btn btn--ghost" style="color: var(--purple); border-color: var(--border);">See Services &amp; Pricing</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Testimonials (full list) -->
+  <section class="container" id="testimonials-section" style="padding: 20px 0 100px;">
+    <div class="team-head">
+      <span class="eyebrow">Client Love</span>
+      <h2>What clients say.</h2>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-word">MUKUWA</span>
+        <p>African hair braiding, elevated.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="team.html">Team</a>
+        <a href="about.html">About</a>
+        <a href="news.html">News</a>
+        <a href="calendar.html">Book</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function initAboutTestimonials() {
+      try {
+        const res = await fetch("services.json?v=" + Date.now());
+        const data = await res.json();
+        const grid = document.getElementById("testimonialsGrid");
+        const items = data.testimonials || [];
+        if (grid && items.length) {
+          grid.innerHTML = items.map(t => `
+            <article class="testimonial-card">
+              <div class="testimonial-stars">${"★".repeat(t.rating || 5)}${"☆".repeat(5 - (t.rating || 5))}</div>
+              <p class="testimonial-quote">“${t.quote}”</p>
+              <p class="testimonial-name">— ${t.name}${t.date ? ` · ${t.date}` : ""}</p>
+            </article>
+          `).join("");
+        }
+      } catch (err) { console.error("About testimonials error:", err); }
+    })();
+  </script>
+</body>
+</html>
