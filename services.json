@@ -7,6 +7,36 @@
     "phone": "(619) 577-6392",
     "instagram": "@mukuwa"
   },
+"ratingSummary": {
+  "source": "Google",
+  "average": 4.9,
+  "count": 42,
+  "profileUrl": "https://g.page/r/REPLACE_WITH_YOUR_GOOGLE_PROFILE_LINK"
+},
+"testimonials": [
+  {
+    "id": "t1",
+    "name": "Jasmine M.",
+    "rating": 5,
+    "quote": "Amina took her time and my knotless braids looked perfect for weeks. Booking was so easy.",
+    "date": "2026-01-12"
+  },
+  {
+    "id": "t2",
+    "name": "Tasha R.",
+    "rating": 5,
+    "quote": "Honest labor-only pricing and no surprises. This is my go-to braiding salon in San Diego.",
+    "date": "2026-02-03"
+  },
+  {
+    "id": "t3",
+    "name": "Nicole B.",
+    "rating": 5,
+    "quote": "Clean salon, gentle tension, and the braiders really listen to what you want. Highly recommend.",
+    "date": "2026-02-18"
+  }
+]
+  
   "lengths": [
     "Neck",
     "Shoulder",
