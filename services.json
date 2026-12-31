@@ -403,14 +403,10 @@
       "name": "Mercy",
       "role": "Founder & Master Braider",
       "specialties": [
-        "Knotless",
-        "Twists",
-        "Box braids",
-        "twist",
-        "dreadlocks etc"
+        "Knotless Braids ? Box Braids ? Cornrows ? Twists ? Dreadlocks ? Kids' Braiding ? Protective Styles"
       ],
       "initials": "AM",
-      "bio": "10+ years of knotless and protective styling.",
+      "bio": "Mercy has been braiding professionally in the U.S. since 2014 ? first in local salons, then from home, before opening Mukuwa in 2022. She works across nearly every style, including intricate dreadlocks and protective braids, and is known for a gentle hand: light tension, comfortable sessions, and kids who sit happily without tears ? with braids that still last.",
       "image": "images/team/amina-1798742563472.jpeg"
     },
     {
@@ -422,18 +418,16 @@
         "Cornrows"
       ],
       "initials": "GR",
-      "bio": "Precision cornrows and classic box braids.",
+      "bio": "",
       "image": "images/team/grace.jpg"
     },
     {
       "id": "fatou",
       "name": "Fatou",
       "role": "Braiding Specialist",
-      "specialties": [
-        "Knotless Braids ? Box Braids ? Cornrows ? Twists ? Dreadlocks ? Kids' Braiding ? Protective Styles"
-      ],
+      "specialties": [],
       "initials": "FA",
-      "bio": "Mercy has been braiding professionally in the U.S. since 2014 ? first in local salons, then from home, before opening Mukuwa in 2022. She works across nearly every style, including intricate dreadlocks and protective braids, and is known for a gentle hand: light tension, comfortable sessions, and kids who sit happily without tears ? with braids that still last.",
+      "bio": "",
       "image": "images/team/fatou.jpg"
     },
     {
