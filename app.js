@@ -10,6 +10,31 @@ const money = (n) => `$${n.toLocaleString()}`;
 async function init() {
   try {
     const res = await fetch("services.json?v=" + Date.now());
+    if (!res.ok) throw new Error("services.json load failed (" + res.status + ")");
+    state.data = await res.json();
+  } catch (err) {
+    console.error("Fatal: could not load services.json", err);
+    return;
+  }
+
+  // Style/hair/grid/summary are only on services.html now.
+  // These guards skip them automatically on the homepage.
+  if (document.getElementById("styleSelect"))     renderStyleSelect();
+  if (document.getElementById("hairOptions"))     renderHairOptions();
+  if (document.getElementById("pricingGrid"))     renderGrid();
+  if (document.getElementById("summary"))         updateSummary();
+
+  // Homepage renderers
+  if (document.getElementById("lengthChartWrap")) renderLengthChart();
+  if (document.getElementById("teamGrid"))        renderTeam();
+  if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
+  if (document.getElementById("ratingCard"))      renderRating();
+  if (document.getElementById("testimonialsGrid")) renderTestimonials();
+}
+
+/*async function init() {
+  try {
+    const res = await fetch("services.json?v=" + Date.now());
     if (!res.ok) throw new Error("services.json failed to load (" + res.status + ")");
     state.data = await res.json();
   } catch (err) {
@@ -34,7 +59,7 @@ async function init() {
   if (document.getElementById("testimonialsGrid")) renderTestimonials();
 
   renderLengthChart(); // ← NEW: renders the length chart image from services.json
-}
+}*/
 /* New functions */
 function renderRating() {
   const summary = state.data.ratingSummary;
