@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mukuwa — The Art of Braiding</title>
+  <title>Mukuwa — African Hair Braiders</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ============ ANNOUNCEMENT BANNER ============ -->
+  <!-- ANNOUNCEMENT BANNER -->
   <div id="announcementBanner" class="announcement-banner" style="display: none;">
     <div class="container banner-inner">
       <div class="banner-content">
@@ -22,28 +22,29 @@
     </div>
   </div>
 
-  <!-- ============ HEADER ============ -->
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-    <a href="index.html" class="logo">
-  <img src="images/logo.png" alt="Mukuwa logo" class="logo-img" />
-  <span class="logo-text">
-    <span class="logo-word">Mukuwa</span>
-    <span class="logo-sub">African Hair Braiders</span>
-  </span>
-</a>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Mukuwa logo" class="logo-img" />
+        <span class="logo-text">
+          <span class="logo-word">Mukuwa</span>
+          <span class="logo-sub">African Hair Braiders</span>
+        </span>
+      </a>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="index.html#services">Services</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="team.html">Team</a>
+        <a href="about.html">About</a>
         <a href="news.html">News</a>
         <a href="calendar.html" class="nav-cta">Book</a>
       </nav>
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-orb hero-orb--gold"></div>
@@ -51,18 +52,18 @@
       <div class="hero-grain"></div>
     </div>
     <div class="container hero-inner">
-      <span class="hero-eyebrow">Mukuwa · African Hair Braiding</span>
+      <span class="hero-eyebrow">Mukuwa · African Hair Braiders</span>
       <h1 class="hero-title">
         The art of braiding,<br />
         <span class="accent">elevated.</span>
       </h1>
       <p class="hero-sub">
-        Labor-only pricing. Transparent totals. Master braiders.<br />
+        Labor-only pricing. Transparent totals. Master braiders in San Diego.<br />
         Choose your length, size, and hair type — see your price instantly.
       </p>
       <div class="hero-actions">
         <a href="calendar.html" class="btn btn--gold">Book Now</a>
-        <a href="#services" class="btn btn--ghost">View Pricing</a>
+        <a href="services.html" class="btn btn--ghost">View Pricing</a>
       </div>
       <div class="hero-stats">
         <div><strong>6</strong><span>Lengths</span></div>
@@ -72,24 +73,21 @@
     </div>
   </section>
 
-  <!-- ============ SIZE & LENGTH GUIDE ============ -->
+  <!-- SIZE & LENGTH GUIDE -->
   <section class="guide container" id="guide">
     <div class="guide-head">
-      <span class="eyebrow">Size & Length Guide</span>
+      <span class="eyebrow">Size &amp; Length Guide</span>
       <h2>Find your fit.</h2>
       <p>Visual references to choose the size and length that match your look.</p>
     </div>
 
     <div class="guide-grid guide-grid--two">
-    
-<!-- LENGTH CHART -->
-<article class="guide-card guide-card--length">
-  <div class="length-chart-wrap" id="lengthChartWrap"></div>
-  <h3>Length Chart</h3>
-  <p>Neck to Ankle — tap the chart to see it larger.</p>
-</article>
+      <article class="guide-card guide-card--length">
+        <div class="length-chart-wrap" id="lengthChartWrap"></div>
+        <h3>Length Chart</h3>
+        <p>Neck to Ankle — tap the chart to see it larger.</p>
+      </article>
 
-      <!-- SIZE RANGE (5 head maps) -->
       <article class="guide-card guide-card--sizes">
         <div class="size-guide" id="sizeGuide">
           <button class="size-thumb" onclick="openLightbox(0)" aria-label="View Jumbo head map">
@@ -116,52 +114,43 @@
         <h3>Size Range</h3>
         <p>Tap any head map to see parting detail up close.</p>
       </article>
-
     </div>
   </section>
 
-  <!-- ============ MASTER PRICING GRID ============ -->
-  <section class="pricing container" id="services">
-    <div class="pricing-head">
-      <span class="eyebrow">Services & Pricing</span>
-      <h2>Master Pricing Grid</h2>
-      <p>Labor-only. Select a style, length, and size to see your exact price.</p>
-    </div>
-
-    <div class="pricing-controls card">
-      <div class="control-group">
-        <label for="styleSelect">Style</label>
-        <select id="styleSelect"></select>
-      </div>
-      <div class="control-group">
-        <span class="control-label">Hair Type</span>
-        <div class="hair-options" id="hairOptions"></div>
-      </div>
-    </div>
-
-    <div class="pricing-summary card" id="summary">
-      <div class="summary-row"><span>Labor</span><span id="laborOut">—</span></div>
-      <div class="summary-row"><span>Hair</span><span id="hairOut">—</span></div>
-      <div class="summary-row summary-row--total"><span>Total</span><span id="totalOut">—</span></div>
-      <p class="summary-note" id="summaryNote">Select a cell in the grid to see your total.</p>
-      <a href="calendar.html" class="btn btn--gold btn--block disabled" id="bookBtn">Book this price</a>
-    </div>
-
-    <div class="grid-wrap card">
-      <div class="grid-scroll">
-        <table class="pricing-grid" id="pricingGrid">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="legend">
-        <span class="dot dot--labor"></span> Labor price
-        <span class="dot dot--total"></span> Total incl. hair type
+  <!-- ABOUT TEASER -->
+  <section class="container" id="about-teaser" style="padding: 60px 0 40px;">
+    <div class="guide-head" style="text-align:center; max-width:680px; margin:0 auto 40px;">
+      <span class="eyebrow">Our Story</span>
+      <h2>Braiding, with care and craft.</h2>
+      <p style="color:var(--muted); margin-top:12px;">
+        Mukuwa African Hair Braiders brings master braiding, honest labor-only pricing, and a calm, welcoming salon experience to San Diego.
       </p>
+      <div style="margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="about.html" class="btn btn--gold">Read Our Story</a>
+        <a href="services.html" class="btn btn--ghost" style="color:var(--purple); border-color:var(--border);">View Services &amp; Pricing</a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ TEAM PREVIEW ============ -->
+  <!-- RATINGS BADGE -->
+  <section class="container" id="rating-section" style="padding: 0 0 40px;">
+    <div class="rating-card card" id="ratingCard" style="display:none;">
+      <div class="rating-stars" id="ratingStars"></div>
+      <div class="rating-text" id="ratingText"></div>
+      <a class="btn btn--gold" id="ratingLink" target="_blank" rel="noopener">Read reviews on Google</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="container" id="testimonials-section" style="padding: 20px 0 100px;">
+    <div class="team-head">
+      <span class="eyebrow">Client Love</span>
+      <h2>Words from our clients.</h2>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </section>
+
+  <!-- TEAM PREVIEW -->
   <section class="team container" id="team">
     <div class="team-head">
       <span class="eyebrow">The Braiders</span>
@@ -170,30 +159,26 @@
     <div class="team-grid" id="teamGrid"></div>
   </section>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="footer-brand">
-        <div style="display:flex; align-items:center; gap:10px;">
-    <img src="images/logo.png" alt="Mukuwa logo" class="logo-img" />
-    <span class="logo-word">MUKUWA AFRICAN HAIR BRAIDERS</span>
-  </div>
-      </div>
+        <span class="logo-word">MUKUWA</span>
         <p>African hair braiding, elevated.</p>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="index.html#services">Services</a>
+        <a href="services.html">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="team.html">Team</a>
+        <a href="about.html">About</a>
         <a href="news.html">News</a>
         <a href="calendar.html">Book</a>
       </div>
     </div>
   </footer>
 
-  <!-- ============ LIGHTBOX ============ -->
+  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
     <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
@@ -204,76 +189,6 @@
     </figure>
   </div>
 
-  <!-- VIDEO MODAL -->
-<div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true">
-  <button class="video-modal-close" id="videoModalClose" aria-label="Close">×</button>
-  <div class="video-modal-frame">
-    <iframe id="videoModalIframe" src="" title="Video"
-            loading="lazy" allowfullscreen
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-</div>
-  <!-- ============ SELF-CONTAINED LIGHTBOX SCRIPT ============ -->
-  <script>
-    const lbImages = [
-      { label: "Jumbo",       src: "images/jumbo.png" },
-      { label: "Large",       src: "images/large.png" },
-      { label: "Medium",      src: "images/medium.png" },
-      { label: "Small",       src: "images/small.png" },
-      { label: "Extra Small", src: "images/extra-small.png" }
-    ];
-    let lbIndex = 0;
-
-    function openLightbox(i) {
-      lbIndex = i;
-      showLightboxImage();
-      const lb = document.getElementById("lightbox");
-      lb.classList.add("open");
-      lb.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeLightbox() {
-      const lb = document.getElementById("lightbox");
-      lb.classList.remove("open");
-      lb.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    function showLightboxImage() {
-      const item = lbImages[lbIndex];
-      const img = document.getElementById("lightboxImg");
-      const cap = document.getElementById("lightboxCaption");
-      img.src = item.src;
-      img.alt = item.label + " head map";
-      img.style.display = "block";
-      cap.textContent = item.label;
-    }
-
-    function stepLightbox(dir) {
-      lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
-      showLightboxImage();
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("lightboxClose").onclick = closeLightbox;
-      document.getElementById("lightboxPrev").onclick = () => stepLightbox(-1);
-      document.getElementById("lightboxNext").onclick = () => stepLightbox(1);
-      document.getElementById("lightbox").addEventListener("click", (e) => {
-        if (e.target.id === "lightbox") closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        const lb = document.getElementById("lightbox");
-        if (!lb.classList.contains("open")) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") stepLightbox(-1);
-        if (e.key === "ArrowRight") stepLightbox(1);
-      });
-    });
-  </script>
-
-  
   <script src="app.js"></script>
 </body>
 </html>
