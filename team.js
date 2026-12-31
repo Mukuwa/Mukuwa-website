@@ -13,6 +13,8 @@ function getTeamImgSrc(m) {
 
 async function initTeam() {
   try {
+
+     
     const res = await fetch("services.json?v=" + Date.now());
     if (!res.ok) throw new Error("Failed to fetch services.json");
     const data = await res.json();
