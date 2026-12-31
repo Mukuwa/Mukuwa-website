@@ -17,7 +17,11 @@ const adminState = {
 };
 
 const STATUS_OPTIONS = ["Pending", "Approved", "In Progress", "Done", "Cancelled"];
-const BRAIDER_OPTIONS = ["", "Amina", "Grace", "Fatou", "Nadia"];
+//const BRAIDER_OPTIONS = ["", "Amina", "Grace", "Fatou", "Nadia"];
+
+function getBraiderNames() {
+  return (servicesCache?.team || []).map(m => m.name).filter(Boolean);
+}
 
 /* ============================================================
    AUTH GATE
@@ -132,6 +136,8 @@ function renderBookings() {
       </div>
     </article>
   `).join("");
+
+   
 
   list.querySelectorAll(".status-select").forEach(sel => {
     sel.addEventListener("change", () => updateBooking(sel.dataset.row, { status: sel.value }));
