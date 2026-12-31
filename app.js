@@ -31,56 +31,39 @@ async function init() {
   if (document.getElementById("ratingCard"))      renderRating();
   if (document.getElementById("testimonialsGrid")) renderTestimonials();
 }
-function openLightbox(i) {
-  lbIndex = i;
-  showLightboxImage();
-  const prev = document.getElementById("lightboxPrev");
-  const next = document.getElementById("lightboxNext");
-  if (prev) prev.style.display = "grid";
-  if (next) next.style.display = "grid";
-  const lb = document.getElementById("lightbox");
-  lb.classList.add("open");
-  lb.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+/* ---------- TEAM PREVIEW ---------- */
+function renderTeam() {
+  const grid = document.getElementById("teamGrid");
+  if (!grid || !state.data.team) return;
+  grid.innerHTML = state.data.team.map((m, i) => `
+    <article class="team-card">
+      <div class="avatar" data-tone="${i % 4}">${m.initials || m.name?.slice(0,2).toUpperCase()}</div>
+      <h3 class="team-name">${m.name}</h3>
+      <p class="team-role">${m.role}</p>
+      <div class="team-specialties">
+        ${(m.specialties || []).map((s) => `<span>${s}</span>`).join("")}
+      </div>
+    </article>`).join("");
 }
-function closeLightbox() {
-  const lb = document.getElementById("lightbox");
-  lb.classList.remove("open");
-  lb.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  const prev = document.getElementById("lightboxPrev");
-  const next = document.getElementById("lightboxNext");
-  if (prev) prev.style.display = "grid";
-  if (next) next.style.display = "grid";
+
+/* ---------- ANNOUNCEMENT BANNER ---------- */
+function renderAnnouncementBanner() {
+  if (localStorage.getItem("mukuwaBannerDismissed") === "true") return;
+  const featured = state.data.announcements?.find(a => a.isActive && a.isFeatured);
+  if (!featured) return;
+
+  const banner = document.getElementById("announcementBanner");
+  document.getElementById("bannerTitle").textContent = featured.title;
+  document.getElementById("bannerMessage").textContent = `— ${featured.message}`;
+  banner.style.display = "block";
+  setTimeout(() => banner.classList.add("visible"), 100);
+
+  document.getElementById("closeBanner").addEventListener("click", () => {
+    banner.classList.remove("visible");
+    setTimeout(() => { banner.style.display = "none"; }, 300);
+    localStorage.setItem("mukuwaBannerDismissed", "true");
+  });
 }
-/*async function init() {
-  try {
-    const res = await fetch("services.json?v=" + Date.now());
-    if (!res.ok) throw new Error("services.json failed to load (" + res.status + ")");
-    state.data = await res.json();
-  } catch (err) {
-    console.error("Fatal: could not load services.json", err);
-    return;
-  }
-
-  if (!state.data.styles?.length) return console.error("No styles array");
-  if (!state.data.lengths?.length) return console.error("No lengths array");
-  if (!state.data.sizes?.length) return console.error("No sizes array");
-
-  state.styleId = state.data.styles[0].id;
-  state.hairId = state.data.hairOptions?.own?.id || "own";
-
-  if (document.getElementById("styleSelect")) renderStyleSelect();
-  if (document.getElementById("hairOptions")) renderHairOptions();
-  if (document.getElementById("pricingGrid")) renderGrid();
-  if (document.getElementById("summary")) updateSummary();
-  if (document.getElementById("teamGrid")) renderTeam();
-  if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
-    if (document.getElementById("ratingCard"))      renderRating();
-  if (document.getElementById("testimonialsGrid")) renderTestimonials();
-
-  renderLengthChart(); // ← NEW: renders the length chart image from services.json
-}*/
 /* New functions */
 function renderRating() {
   const summary = state.data.ratingSummary;
@@ -108,6 +91,30 @@ function renderTestimonials() {
     </article>
   `).join("");
 }
+function openLightbox(i) {
+  lbIndex = i;
+  showLightboxImage();
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "grid";
+  if (next) next.style.display = "grid";
+  const lb = document.getElementById("lightbox");
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  if (prev) prev.style.display = "grid";
+  if (next) next.style.display = "grid";
+}
+
+
 /* ---------- STYLES DROPDOWN ---------- */
 function renderStyleSelect() {
   const sel = document.getElementById("styleSelect");
@@ -251,39 +258,7 @@ function updateSummary() {
   }));
 }
 
-/* ---------- TEAM PREVIEW ---------- */
-function renderTeam() {
-  const grid = document.getElementById("teamGrid");
-  if (!grid || !state.data.team) return;
-  grid.innerHTML = state.data.team.map((m, i) => `
-    <article class="team-card">
-      <div class="avatar" data-tone="${i % 4}">${m.initials || m.name?.slice(0,2).toUpperCase()}</div>
-      <h3 class="team-name">${m.name}</h3>
-      <p class="team-role">${m.role}</p>
-      <div class="team-specialties">
-        ${(m.specialties || []).map((s) => `<span>${s}</span>`).join("")}
-      </div>
-    </article>`).join("");
-}
 
-/* ---------- ANNOUNCEMENT BANNER ---------- */
-function renderAnnouncementBanner() {
-  if (localStorage.getItem("mukuwaBannerDismissed") === "true") return;
-  const featured = state.data.announcements?.find(a => a.isActive && a.isFeatured);
-  if (!featured) return;
-
-  const banner = document.getElementById("announcementBanner");
-  document.getElementById("bannerTitle").textContent = featured.title;
-  document.getElementById("bannerMessage").textContent = `— ${featured.message}`;
-  banner.style.display = "block";
-  setTimeout(() => banner.classList.add("visible"), 100);
-
-  document.getElementById("closeBanner").addEventListener("click", () => {
-    banner.classList.remove("visible");
-    setTimeout(() => { banner.style.display = "none"; }, 300);
-    localStorage.setItem("mukuwaBannerDismissed", "true");
-  });
-}
 
 /* ---------- LENGTH CHART ---------- */
 function renderLengthChart() {
