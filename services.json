@@ -40,7 +40,7 @@
     "quote": "Clean salon, gentle tension, and the braiders really listen to what you want. Highly recommend.",
     "date": "2026-02-18"
   }
-]
+],
   
   "lengths": [
     "Neck",
@@ -50,11 +50,7 @@
     "Hip",
     "Ankle"
   ],
-  "lengthChart": {
-    "image": "images/length-chart.png",
-    "alt": "Mukuwa Braiding Length Chart",
-    "caption": "Length Chart ? Neck to Ankle"
-  },
+
   "sizes": [
     "Jumbo",
     "Large",
