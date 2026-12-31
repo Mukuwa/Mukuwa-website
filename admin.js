@@ -30,6 +30,7 @@ function showPanel() {
   document.getElementById("keyGate").style.display = "none";
   document.getElementById("adminPanel").style.display = "block";
 }
+
 function unlockWithKey(key) {
   if (!key || key.length < 8) {
     document.getElementById("errorKey").textContent = "Enter a valid admin key.";
@@ -38,8 +39,10 @@ function unlockWithKey(key) {
   localStorage.setItem(STORAGE_KEY, key);
   adminState.key = key;
   showPanel();
-  loadBookings();
-  startAutoRefresh();
+  loadServicesFromGithub().then(() => {
+    loadBookings();
+    startAutoRefresh();
+  });
 }
 
 /* ============================================================
