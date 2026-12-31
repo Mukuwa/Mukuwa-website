@@ -30,10 +30,38 @@ async function init() {
   if (document.getElementById("summary")) updateSummary();
   if (document.getElementById("teamGrid")) renderTeam();
   if (document.getElementById("announcementBanner")) renderAnnouncementBanner();
+    if (document.getElementById("ratingCard"))      renderRating();
+  if (document.getElementById("testimonialsGrid")) renderTestimonials();
 
   renderLengthChart(); // ← NEW: renders the length chart image from services.json
 }
+/* New functions */
+function renderRating() {
+  const summary = state.data.ratingSummary;
+  const card = document.getElementById("ratingCard");
+  if (!card || !summary || !summary.count) return; // hide if no real count yet
+  const stars = "★".repeat(Math.round(summary.average)) + "☆".repeat(5 - Math.round(summary.average));
+  document.getElementById("ratingStars").textContent = stars;
+  document.getElementById("ratingText").textContent =
+    `${summary.average.toFixed(1)} · ${summary.count} ${summary.source || "Google"} reviews`;
+  const link = document.getElementById("ratingLink");
+  link.href = summary.profileUrl;
+  card.style.display = "flex";
+}
 
+function renderTestimonials() {
+  const grid = document.getElementById("testimonialsGrid");
+  const items = state.data.testimonials || [];
+  if (!grid) return;
+  if (!items.length) { grid.style.display = "none"; return; }
+  grid.innerHTML = items.slice(0, 6).map(t => `
+    <article class="testimonial-card">
+      <div class="testimonial-stars">${"★".repeat(t.rating || 5)}${"☆".repeat(5 - (t.rating || 5))}</div>
+      <p class="testimonial-quote">“${t.quote}”</p>
+      <p class="testimonial-name">— ${t.name}${t.date ? ` · ${t.date}` : ""}</p>
+    </article>
+  `).join("");
+}
 /* ---------- STYLES DROPDOWN ---------- */
 function renderStyleSelect() {
   const sel = document.getElementById("styleSelect");
